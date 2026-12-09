@@ -9,13 +9,13 @@ export const GLOSSARY_PAGE = {
     title: 'ICS-Glossar: VEVENT, RRULE, UID & Co. einfach erklärt',
     description: 'Die wichtigsten Begriffe aus ICS-Dateien in einem Satz erklärt: VCALENDAR, VEVENT, UID, DTSTART, RRULE, VTIMEZONE, Zeilenfaltung und mehr.',
     h1: 'ICS-Glossar: Begriffe aus Kalenderdateien erklärt',
-    answer: 'Eine ICS-Datei ist reiner Text nach dem Standard iCalendar (RFC 5545). Hier steht jeder Begriff, der dir beim Öffnen einer ICS-Datei begegnet, in einem Satz erklärt – mit Beispiel.'
+    answer: 'Eine ICS-Datei ist reiner Text nach dem Standard iCalendar (RFC 5545). Jeder Begriff, der dir beim Öffnen einer ICS-Datei begegnet, ist unten in einem Satz erklärt, mit Beispiel.'
   },
   en: {
     title: 'ICS Glossary: VEVENT, RRULE, UID & More Explained',
     description: 'The key terms in ICS files explained in one sentence each: VCALENDAR, VEVENT, UID, DTSTART, RRULE, VTIMEZONE, line folding and more.',
     h1: 'ICS glossary: calendar file terms explained',
-    answer: 'An ICS file is plain text following the iCalendar standard (RFC 5545). Every term you’ll come across when you open an ICS file is explained here in one sentence – with an example.'
+    answer: 'An ICS file is plain text following the iCalendar standard (RFC 5545). Every term you’ll come across when you open an ICS file is explained below in one sentence, with an example.'
   }
 };
 
@@ -30,20 +30,20 @@ export const TERMS: Term[] = [
     de: 'Ein einzelner Termin zwischen <code>BEGIN:VEVENT</code> und <code>END:VEVENT</code>; eine Datei kann Tausende davon enthalten.',
     en: 'A single event between <code>BEGIN:VEVENT</code> and <code>END:VEVENT</code>; a file can contain thousands of them.' },
   { id: 'uid', term: 'UID', src: 'rfc5545',
-    de: 'Die weltweit eindeutige Kennung eines Termins, z. B. <code>UID:abc123@example.com</code>. Alle Teile einer Serie teilen sich dieselbe UID – deshalb hält der ICS Editor sie beim {tooLarge|Aufteilen} in derselben Datei.',
-    en: 'The globally unique identifier of an event, e.g. <code>UID:abc123@example.com</code>. All parts of a series share the same UID – that’s why the ICS Editor keeps them in the same file when {tooLarge|splitting}.' },
+    de: 'Die weltweit eindeutige Kennung eines Termins, z. B. <code>UID:abc123@example.com</code>. Alle Teile einer Serie teilen sich dieselbe UID. Deshalb hält der ICS Editor sie beim {tooLarge|Aufteilen} in derselben Datei.',
+    en: 'The globally unique identifier of an event, e.g. <code>UID:abc123@example.com</code>. All parts of a series share the same UID, so the ICS Editor keeps them in the same file when {tooLarge|splitting}.' },
   { id: 'dtstart', term: 'DTSTART / DTEND', src: 'rfc5545',
     de: 'Beginn und Ende eines Termins, z. B. <code>DTSTART:20261026T090000Z</code> (das <code>Z</code> steht für UTC). Bei ganztägigen Terminen steht <code>VALUE=DATE</code>, und das Ende ist der Tag <em>nach</em> dem letzten Tag.',
     en: 'Start and end of an event, e.g. <code>DTSTART:20261026T090000Z</code> (the <code>Z</code> means UTC). All-day events use <code>VALUE=DATE</code>, and the end is the day <em>after</em> the last day.' },
   { id: 'dtstamp', term: 'DTSTAMP', src: 'rfc5545',
-    de: 'Pflichtangabe in jedem Termin: der Zeitpunkt, zu dem dieser Datensatz erzeugt wurde – nicht der Termin selbst.',
-    en: 'Required in every event: the time this record was created – not the time of the event itself.' },
+    de: 'Pflichtangabe in jedem Termin: der Zeitpunkt, zu dem dieser Datensatz erzeugt wurde (nicht der Zeitpunkt des Termins).',
+    en: 'Required in every event: the time this record was created (not the time of the event itself).' },
   { id: 'rrule', term: 'RRULE', src: 'rfc5545',
     de: 'Die Wiederholungsregel einer Serie, z. B. <code>RRULE:FREQ=YEARLY</code> für jährliche Geburtstage oder <code>FREQ=WEEKLY;BYDAY=MO</code> für jeden Montag.',
     en: 'The recurrence rule of a series, e.g. <code>RRULE:FREQ=YEARLY</code> for yearly birthdays or <code>FREQ=WEEKLY;BYDAY=MO</code> for every Monday.' },
   { id: 'exdate', term: 'EXDATE', src: 'rfc5545',
-    de: 'Einzelne Tage, die aus einer Serie ausgenommen sind – etwa ein ausgefallener Termin.',
-    en: 'Individual dates excluded from a series – such as a cancelled occurrence.' },
+    de: 'Einzelne Tage, die aus einer Serie ausgenommen sind, etwa ein ausgefallener Termin.',
+    en: 'Individual dates excluded from a series, such as a cancelled occurrence.' },
   { id: 'recurrence-id', term: 'RECURRENCE-ID', src: 'rfc5545',
     de: 'Kennzeichnet einen geänderten Einzeltermin einer Serie; er hat dieselbe UID wie die Serie und ersetzt das ursprüngliche Vorkommen.',
     en: 'Marks a changed single occurrence of a series; it has the same UID as the series and replaces the original occurrence.' },
