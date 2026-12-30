@@ -195,7 +195,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'So sieht eine geöffnete Kalenderdatei im ICS Editor aus: Bevor du sie in Google importierst, prüfst du Termine, Zeitraum und Größe (Beispieldaten).', en: 'This is what an opened calendar file looks like in the ICS Editor: before importing it into Google, you check events, date range and size (example data).' }, { name: 'range', de: 'Passt ein großer Outlook-Kalender nicht in eine Datei, bringen ein kürzerer Zeitraum und das automatische Aufteilen jeden Teil unter 1 MB.', en: 'A large Outlook calendar won’t fit in one file? A shorter date range and automatic splitting get every part under 1 MB.' }],
     tested: { de: '<p>Mit einer echten Outlook-Datei haben wir noch nicht getestet. Die Schritte in Outlook stammen aus der Microsoft-Hilfe, die wir am 25. November 2026 nachgelesen haben. Geprüft ist, was jede ICS-Datei betrifft: Das Werkzeug liest Dateien nach RFC 5545 vollständig, teilt sie verlustfrei unter 1 MB und jede geschriebene Datei wird mit einem unabhängigen iCalendar-Leser gegengelesen. Hast du eine Outlook-Datei, die nicht klappt? Schreib uns ({about|Über den ICS Editor}).</p>', en: '<p>We haven’t tested with a real Outlook file yet. The Outlook steps come from Microsoft’s help, which we read on 25 November 2026. What is tested applies to any ICS file: the tool reads files following RFC 5545 completely, splits them under 1 MB without loss, and every file it writes is read back with an independent iCalendar reader. Got an Outlook file that doesn’t work? Let us know via {about|About the ICS Editor}.</p>', files: ['tests/unit/ics.test.ts'] },
     sources: ['outlook', 'outlookPublish', 'subscribe', 'import', 'problems'],
-    related: ['ics', 'tooLarge', 'importParts', 'dupes'],
+    related: ['toOutlook', 'ics', 'tooLarge', 'importParts', 'dupes'],
     de: {
       title: 'Outlook-Kalender in Google Kalender: Import oder Abo',
       description: 'Outlook-Kalender in Google Kalender: einmal als ICS importieren oder per ICS-Link dauerhaft abonnieren. Für klassisches und neues Outlook und Outlook.com.',
@@ -340,7 +340,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'overview', de: 'Was im Google-Export steckt: Die Datei-Info zeigt jeden Kalender aus dem ZIP mit Terminen, Zeitraum und Größe.', en: 'What’s inside the Google export: file info shows every calendar from the ZIP with events, date range and size.' }, { name: 'csv', de: 'Für Excel: Beim Export „CSV für Excel“ wählen. Spaltennamen und Trennzeichen entsprechen dem Format aus Googles Hilfe.', en: 'For Excel: choose “CSV for Excel” on export. Column names and separator match the format in Google’s help.' }],
     tested: { de: '<p>Automatischer Test: Ein erfundener Google-Export als ZIP mit mehreren Kalenderdateien wird vollständig gelesen, jeder Kalender mit seinem Namen. Ein Browser-Test spielt dasselbe mit zwei Kalendern in der Oberfläche durch. Die Google-CSV wird gegen das Format aus Googles Hilfe geprüft: englische Spaltennamen, Komma als Trennzeichen.</p>', en: '<p>Automated test: an invented Google export as a ZIP with several calendar files is read completely, each calendar with its name. A browser test runs the same with two calendars in the interface. The Google CSV is checked against the format in Google’s help: English column names, commas as separators.</p>', files: ['tests/unit/ics.test.ts', 'tests/unit/table.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['gexport', 'import', 'excelCsv'],
-    related: ['open', 'split', 'importParts', 'move'],
+    related: ['toOutlook', 'open', 'split', 'importParts', 'move'],
     de: {
       title: 'Google Kalender exportieren: als ICS, CSV oder für Excel',
       description: 'Google Kalender exportieren: alle Kalender als ZIP oder einen einzeln als ICS. Und so wird daraus ohne Upload eine CSV-Datei für Excel.',
@@ -408,7 +408,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'start', de: 'Datei auf das Feld ziehen oder „Datei auswählen“. Die Datei wird im Browser gelesen und nicht hochgeladen.', en: 'Drop the file onto the box or click “Choose file”. The file is read in your browser and not uploaded.' }, { name: 'editor', de: 'Die geöffnete Datei: links die Kalender, in der Mitte die Termine im Monat, rechts ein Termin mit allen Angaben (Beispieldaten).', en: 'The opened file: calendars on the left, the events in the month in the middle, one event with all its details on the right (example data).' }, { name: 'mobile', de: 'Am Handy: Die Termine erscheinen als Liste mit Uhrzeit und Titel. Du siehst sie an, ohne sie in einen Kalender zu übernehmen (Beispieldaten).', en: 'On a phone: the events appear as a list with time and title, without being added to a calendar (example data).' }],
     tested: { de: '<p>Browser-Tests prüfen bei jeder Änderung: Beim Öffnen und Verarbeiten einer Datei entsteht keine einzige Netzwerkanfrage; am Handy mit 360 Pixel Breite lassen sich Tage antippen und Termine öffnen, ohne seitliches Scrollen; nach dem ersten Besuch funktioniert das Werkzeug auch offline.</p>', en: '<p>Browser tests check on every change: opening and processing a file causes not a single network request; on a phone 360 pixels wide you can tap days and open events without sideways scrolling; after the first visit the tool also works offline.</p>', files: ['tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'windowsMail', 'outlookImport', 'apple', 'import'],
-    related: ['create', 'ics', 'gexport', 'apple', 'convert'],
+    related: ['toOutlook', 'create', 'ics', 'gexport', 'apple', 'convert'],
     de: {
       title: 'ICS-Datei öffnen: Windows, Mac, Handy, auch ohne Outlook',
       description: 'ICS-Datei öffnen: unter Windows per Doppelklick in Outlook, am Mac in Apple Kalender oder ohne Programm im Browser, ohne Upload und auch am Handy.',
@@ -1110,7 +1110,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'birthdays', de: 'Viele Termine auf einmal: Aus einer Excel-Liste macht das Werkzeug eine ICS-Datei, hier mit Geburtstagen (Beispieldaten).', en: 'Many events at once: the tool turns an Excel list into an ICS file, here with birthdays (example data).' }],
     tested: { de: '<p>Automatische Tests füllen das Formular aus und lesen die Datei mit einem unabhängigen iCalendar-Leser (ical.js): mit Uhrzeit, ganztägig, über Mitternacht und mit Sonderzeichen im Titel.</p>', en: '<p>Automated tests fill in the form and read the file with an independent iCalendar reader (ical.js): with a time, all-day, past midnight and with special characters in the title.</p>', files: ['tests/unit/single-event.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'import'],
-    related: ['csvTemplate', 'convert', 'open', 'ics'],
+    related: ['toOutlook', 'csvTemplate', 'convert', 'open', 'ics'],
     de: {
       title: 'ICS-Datei erstellen: online, kostenlos, ohne Anmeldung',
       description: 'ICS-Datei online erstellen: Titel, Datum und Uhrzeit eintragen, herunterladen, verschicken. Mehrere Termine gehen über eine Excel-Liste.',
@@ -1158,6 +1158,68 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Is what I enter stored?', a: 'No. The file is created in your browser, nothing is uploaded.' }
       ],
       cta: 'Enter your event'
+    }
+  },
+
+  // ------------------------------------------------------------------ ICS in Outlook
+  toOutlook: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [{ name: 'editor', de: 'Vor dem Import nachsehen, was in der Datei steckt: Kalender links, Termine in der Mitte (Beispieldaten).', en: 'See what is in the file before importing: calendars on the left, events in the middle (example data).' }],
+    tested: { de: '<p>Die Klickwege stammen aus der Microsoft-Hilfe, in Outlook selbst haben wir sie noch nicht getestet. Geprüft ist unser Teil: Jede Datei, die der ICS Editor schreibt, liest ein unabhängiger iCalendar-Leser (ical.js) fehlerfrei.</p>', en: '<p>The click paths come from Microsoft’s help, we haven’t tested them in Outlook ourselves yet. Our part is tested: every file the ICS Editor writes is read without errors by an independent iCalendar reader (ical.js).</p>', files: ['tests/unit/ics.test.ts'] },
+    sources: ['outlookNew', 'outlookClassic', 'outlookImport', 'outlookMac'],
+    related: ['open', 'create', 'outlook', 'gexport'],
+    de: {
+      title: 'ICS-Datei in Outlook importieren: neu, classic, Mac, Web',
+      description: 'ICS-Datei in Outlook importieren: der kurze Weg für das neue Outlook, Outlook classic, Outlook im Web und Outlook für Mac.',
+      h1: 'ICS-Datei in Outlook importieren',
+      crumb: 'ICS in Outlook',
+      teaser: 'Neu, classic, Web und Mac',
+      answer: '<strong>Im neuen Outlook und im Web: „Kalender“ → „Kalender hinzufügen“ → „Aus Datei hochladen“.</strong> In Outlook classic geht es über „Datei“ → „Öffnen und Exportieren“ → „Importieren/Exportieren“. Auf dem Mac ziehst du die Datei in den Kalender.',
+      stepsTitle: 'Neues Outlook, Outlook im Web und Outlook.com',
+      steps: [
+        { name: 'Kalender öffnen', text: 'Links auf „Kalender“ und dann auf „Kalender hinzufügen“ klicken. Fehlt der Eintrag, blendest du die Leiste links über die drei Striche ein.' },
+        { name: 'Datei auswählen', text: '„Aus Datei hochladen“ → „Durchsuchen“ und die ICS-Datei öffnen.' },
+        { name: 'Importieren', text: 'Den Kalender wählen, in den die Termine sollen, und auf „Importieren“ klicken.' }
+      ],
+      sections: [
+        { h2: 'Outlook classic (Windows)', html: '<ol><li>„Datei“ → „Öffnen und Exportieren“ → „Importieren/Exportieren“ wählen.</li><li>„iCalendar-Datei (.ics) oder vCalendar-Datei (.vcs) importieren“ auswählen und auf „Weiter“ klicken.</li><li>Die Datei öffnen. „Als neu öffnen“ legt einen eigenen Kalender an, „Importieren“ übernimmt die Termine in deinen Kalender.</li></ol><p>Nimm im Zweifel „Als neu öffnen“. Einen eigenen Kalender kannst du wieder löschen, einzelne importierte Termine musst du heraussuchen.</p>' },
+        { h2: 'Outlook für Mac', html: '<p>Öffne in Outlook den Kalender und zieh die ICS-Datei aus dem Finder hinein. Dann klickst du auf „Importieren“. Kommt die Datei aus Apple Kalender, muss sie auf <code>.ics</code> enden. Ein Archiv mit <code>.icbu</code> nimmt Outlook laut Microsoft nicht an.</p>' },
+        { h2: 'Nur einen Teil der Termine importieren', html: '<p>Öffne die Datei zuerst im {tool|ICS Editor}, wähle Kalender und Zeitraum und speichere sie neu. So landen keine alten oder {dupes|doppelten Termine} in Outlook.</p>' }
+      ],
+      faq: [
+        { q: 'Werden spätere Änderungen übernommen?', a: 'Nein. Laut Microsoft ist der Import eine Momentaufnahme. Für laufende Änderungen brauchst du ein Abo: „Kalender hinzufügen“ → „Aus dem Internet abonnieren“ und den Link des Kalenders einfügen.' },
+        { q: 'Geht das auch in der Outlook-App am Handy?', a: 'Die Microsoft-Anleitungen zum Import beschreiben nur Windows, Mac und Web. Importiere die Datei am Computer oder auf Outlook.com im Browser.' },
+        { q: 'Kann ich einen Google Kalender in Outlook importieren?', a: 'Ja. Exportiere ihn in Google Kalender. Du bekommst eine ZIP-Datei mit einer ICS-Datei pro Kalender. Entpacke sie und importiere jede Datei einzeln.' }
+      ],
+      cta: 'ICS-Datei vorher ansehen'
+    },
+    en: {
+      title: 'Import an ICS File to Outlook: New, Classic, Mac, Web',
+      description: 'Import an ICS file to Outlook: the short way for new Outlook, classic Outlook, Outlook on the web and Outlook for Mac.',
+      h1: 'Import an ICS file to Outlook',
+      crumb: 'ICS to Outlook',
+      teaser: 'New, classic, web and Mac',
+      answer: '<strong>In new Outlook and on the web: “Calendar” → “Add calendar” → “Upload from file”.</strong> In classic Outlook, go to “File” → “Open & Export” → “Import/Export”. On a Mac, drag the file into the calendar.',
+      stepsTitle: 'New Outlook, Outlook on the web and Outlook.com',
+      steps: [
+        { name: 'Open the calendar', text: 'Click “Calendar” on the left, then “Add calendar”. If you don’t see it, expand the pane with the three lines icon.' },
+        { name: 'Choose the file', text: '“Upload from file” → “Browse”, then open the ICS file.' },
+        { name: 'Import', text: 'Select the calendar the events should go to and click “Import”.' }
+      ],
+      sections: [
+        { h2: 'Classic Outlook (Windows)', html: '<ol><li>Choose “File” → “Open &amp; Export” → “Import/Export”.</li><li>Select “Import an iCalendar (.ics) or vCalendar file (.vcs)” and click “Next”.</li><li>Open the file. “Open as New” creates a separate calendar, “Import” adds the events to your calendar.</li></ol><p>If in doubt, use “Open as New”. You can delete a separate calendar again, while single imported events have to be found one by one.</p>' },
+        { h2: 'Outlook for Mac', html: '<p>Open the calendar in Outlook and drag the ICS file in from the Finder. Then click “Import”. A file from Apple Calendar has to end in <code>.ics</code>. According to Microsoft, Outlook doesn’t accept an <code>.icbu</code> archive.</p>' },
+        { h2: 'Import only some of the events', html: '<p>Open the file in the {tool|ICS Editor} first, choose calendars and date range and save it again. That keeps old or {dupes|duplicate events} out of Outlook.</p>' }
+      ],
+      faq: [
+        { q: 'Are later changes picked up?', a: 'No. According to Microsoft, an import is a snapshot. For ongoing changes you need a subscription: “Add calendar” → “Subscribe from web”, then paste the calendar’s link.' },
+        { q: 'Does this work in the Outlook phone app?', a: 'Microsoft’s import instructions only cover Windows, Mac and the web. Import the file on a computer or on Outlook.com in a browser.' },
+        { q: 'Can I import a Google calendar to Outlook?', a: 'Yes. Export it from Google Calendar. You get a ZIP file with one ICS file per calendar. Unzip it and import each file separately.' }
+      ],
+      cta: 'Look inside your ICS file first'
     }
   },
 

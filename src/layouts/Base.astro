@@ -7,7 +7,7 @@ import '../styles/site.css';
 import font400 from '@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2?url';
 import font500 from '@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2?url';
 import font600 from '@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2?url';
-import { ROUTES, GUIDES, path, url, asset, type Lang, type PageKey } from '../i18n/routes';
+import { path, url, asset, type Lang, type PageKey } from '../i18n/routes';
 import { tr } from '../i18n/ui';
 import { GUIDES as CONTENT } from '../content/guides';
 import { LEGAL } from '../config/legal';
@@ -32,7 +32,9 @@ const other: Lang = lang === 'de' ? 'en' : 'de';
 const canonical = url(page, lang);
 const og = asset(`og/${page}-${lang}.png`);
 const t = (k: Parameters<typeof tr>[1]) => tr(lang, k);
-const footerGuides = GUIDES.map((k) => ({ href: path(k, lang), label: CONTENT[k][lang].crumb }));
+/** Fußzeile: nur die meistgesuchten Ratgeber, alle weiteren stehen in der Übersicht */
+const FOOTER: PageKey[] = ['tooLarge', 'ics', 'create', 'open', 'csvTemplate', 'outlook'];
+const footerGuides = FOOTER.map((k) => ({ href: path(k, lang), label: CONTENT[k][lang].crumb }));
 const site = [PERSON, WEBSITE(lang)];
 ---
 <!doctype html>
