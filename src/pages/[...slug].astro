@@ -53,7 +53,6 @@ if (def && g) {
   schema = [main, faq, crumbs];
 }
 const checked = def ? checkedOf(key) : STAND.iso;
-const sourceLabel = lang === 'de' ? `Stand ${day(checked, 'de')} · Quelle:` : `As of ${day(checked, 'en')} · Source:`;
 const about = isAbout ? ABOUT[lang] : null;
 if (about) schema = [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: about.h1, url: url('about', lang), inLanguage: lang, dateModified: PAGE_UPDATED.about, mainEntity: author, author, isPartOf: { '@id': IDS.website }, about: { '@id': IDS.app } }];
 const hub = isHub ? HUB[lang] : null;
@@ -146,10 +145,9 @@ if (gl) {
         </nav>
         <h1>{g.h1}</h1>
         <p class="answer" set:html={g.answer} />
-        <p class="source">{sourceLabel} <a href={SRC[def.sources[0]].url} rel="noopener">{SRC[def.sources[0]][lang]}</a></p>
-        <p class="byline">{lang === 'de' ? 'Von ' : 'By '}<a href={path('about', lang)} rel="author">{OWNER.operator}</a> · {lang === 'de' ? `aktualisiert am ${day(def.updated, 'de')} · Quellen geprüft am ${day(checked, 'de')}` : `updated ${day(def.updated, 'en')} · sources checked ${day(checked, 'en')}`}</p>
+        <p class="byline">{lang === 'de' ? 'Von ' : 'By '}<a href={path('about', lang)} rel="author">{OWNER.operator}</a> · {lang === 'de' ? `aktualisiert am ${day(def.updated, 'de')} ` : `updated ${day(def.updated, 'en')} `}· <a href="#quellen">{lang === 'de' ? `Quellen geprüft am ${day(checked, 'de')}` : `sources checked ${day(checked, 'en')}`}</a></p>
         <GuideDrop lang={lang} title={g.cta} />
-        {toc.length >= 4 && (
+        {toc.length >= 6 && (
           <nav class="toc" aria-label={lang === 'de' ? 'Inhalt' : 'Contents'}>
             <strong>{lang === 'de' ? 'Inhalt' : 'Contents'}</strong>
             <ol>{toc.map((x) => <li><a href={'#' + x.id}>{x.label}</a></li>)}</ol>
@@ -179,9 +177,8 @@ if (gl) {
           <h2 id="faq">{lang === 'de' ? 'Häufige Fragen' : 'Frequently asked questions'}</h2>
           {g.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </section>
-        <h2>{lang === 'de' ? 'Quellen' : 'Sources'}</h2>
+        <h2 id="quellen">{lang === 'de' ? 'Quellen' : 'Sources'}</h2>
         <ul>{def.sources.map((s) => <li><a href={SRC[s].url} rel="noopener">{SRC[s][lang]}</a></li>)}</ul>
-        <p class="muted small">{lang === 'de' ? `Alle Angaben: Stand ${day(checked, 'de')}.` : `All information as of ${day(checked, 'en')}.`}</p>
       </article>
       <aside class="related" aria-label={lang === 'de' ? 'Passende Ratgeber' : 'Related guides'}>
         <h2 class="h3">{lang === 'de' ? 'Passt auch' : 'Related'}</h2>

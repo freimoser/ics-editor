@@ -4,7 +4,7 @@
 // Fakten nur aus src/content/sources.ts (Stand 7.10.2026).
 
 import type { SourceKey } from './sources';
-import { PAGE_UPDATED, STAND } from './sources';
+import { PAGE_UPDATED, STAND } from './sources.ts';
 
 export interface Faq { q: string; a: string }
 export interface Step { name: string; text: string }
@@ -629,7 +629,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'check', de: '„Spalten und Probleme“ nennt jede Problemzeile mit Nummer und einem Vorschlag zur Korrektur (Beispieldaten).', en: 'Instead of an error from Google: “Columns and problems” lists every problem row with its number and a suggested fix (example data).' }, { name: 'csv', de: 'Danach als Google-CSV speichern: englische Spaltennamen und Komma als Trennzeichen, so wie Google es verlangt.', en: 'Then save as Google CSV: English column names and commas as separators, exactly as Google requires.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen CSV-Datei mit absichtlich fehlerhaften Zeilen. Das Werkzeug meldet jede Zeile mit Nummer: Zeile 15 „Ende liegt vor dem Beginn“, Zeile 21 „Das Datum 31.02.2019 gibt es nicht“ (Vorschlag: letzter Tag des Monats), Zeile 26 „Uhrzeit ungültig“ und „Titel fehlt“. Ein zweiter Test liest eine deutsche Semikolon-CSV im Windows-Zeichensatz mit 300 Zeilen und Umlauten fehlerfrei.</p>', en: '<p>Automated test with an invented CSV file containing deliberately broken rows. The tool reports each row by number: row 15 “end is before start”, row 21 “the date 31.02.2019 doesn’t exist” (suggestion: last day of the month), row 26 “invalid time” and “title missing”. A second test reads a German semicolon CSV in Windows encoding with 300 rows and umlauts without errors.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'problems'],
-    related: ['tooLarge', 'limits', 'convert', 'excel'],
+    related: ['csvTemplate', 'tooLarge', 'limits', 'convert', 'excel'],
     de: {
       title: 'CSV-Datei kann nicht in Google Kalender importiert werden',
       description: 'Semikolon, deutsche Spaltennamen, falsches Datum oder Fehlermeldung? So findest du heraus, warum der CSV-Import scheitert, und behebst es.',
@@ -654,7 +654,7 @@ export const GUIDES: Record<string, GuideDef> = {
           '<tr><td>Umlaute kaputt</td><td>„MÃ¼ller“ statt „Müller“</td><td>Zeichensatz richtig erkennen und als UTF-8 speichern</td></tr>' +
           '</tbody></table></div>' },
         { h2: 'Was die Fehlermeldungen von Google bedeuten', html: '<ul><li><strong>„Processed zero events“:</strong> Laut Google oft, weil zweimal auf „Importieren“ geklickt wurde. Der erste Klick hat funktioniert, schau in den Kalender.</li><li><strong>„Processed x of y events“:</strong> Google konnte einige Termine nicht lesen. Google empfiehlt, die Datei erneut zu exportieren und das Format zu prüfen.</li><li><strong>„The connection to the server was reset“:</strong> meist ein Formatfehler in der Datei.</li><li><strong>„Google Calendar is temporarily unavailable“:</strong> meist ist die Datei größer als 1 MB.</li></ul>' },
-        { h2: 'So muss eine Google-CSV aussehen', html: '<p>Die erste Zeile enthält die Spaltennamen auf Englisch. Pflicht sind nur <code>Subject</code> und <code>Start Date</code>; optional sind <code>Start Time</code>, <code>End Date</code>, <code>End Time</code>, <code>All Day Event</code>, <code>Description</code>, <code>Location</code> und <code>Private</code>. Enthält ein Wert ein Komma, steht er in Anführungszeichen. Eine leere Vorlage gibt es im {tool|Werkzeug} zum Herunterladen.</p>' }
+        { h2: 'So muss eine Google-CSV aussehen', html: '<p>Die erste Zeile enthält die Spaltennamen auf Englisch. Pflicht sind nur <code>Subject</code> und <code>Start Date</code>; optional sind <code>Start Time</code>, <code>End Date</code>, <code>End Time</code>, <code>All Day Event</code>, <code>Description</code>, <code>Location</code> und <code>Private</code>. Enthält ein Wert ein Komma, steht er in Anführungszeichen. Eine fertige Datei zum Ausfüllen gibt es unter {csvTemplate|CSV-Vorlage für Google Kalender}.</p>' }
       ],
       faq: [
         PHONE_FAQ_DE,
@@ -688,7 +688,7 @@ export const GUIDES: Record<string, GuideDef> = {
           '<tr><td>Broken special characters</td><td>“MÃ¼ller” instead of “Müller”</td><td>Detect the character set and save as UTF-8</td></tr>' +
           '</tbody></table></div>' },
         { h2: 'Google’s error messages and what they mean', html: '<ul><li><strong>“Processed zero events”:</strong> according to Google often because Import was clicked twice. The first click worked, so check your calendar.</li><li><strong>“Processed x of y events”:</strong> Google couldn’t read some events. Google recommends exporting the file again and checking its format.</li><li><strong>“The connection to the server was reset”:</strong> usually a formatting error in the file.</li><li><strong>“Google Calendar is temporarily unavailable”:</strong> usually the file is larger than 1 MB.</li></ul>' },
-        { h2: 'What a Google CSV must look like', html: '<p>The first row contains the column names in English. Only <code>Subject</code> and <code>Start Date</code> are required; <code>Start Time</code>, <code>End Date</code>, <code>End Time</code>, <code>All Day Event</code>, <code>Description</code>, <code>Location</code> and <code>Private</code> are optional. If a value contains a comma, it is wrapped in quotation marks. You can download a blank template in the {tool|tool}.</p>' }
+        { h2: 'What a Google CSV must look like', html: '<p>The first row contains the column names in English. Only <code>Subject</code> and <code>Start Date</code> are required; <code>Start Time</code>, <code>End Date</code>, <code>End Time</code>, <code>All Day Event</code>, <code>Description</code>, <code>Location</code> and <code>Private</code> are optional. If a value contains a comma, it is wrapped in quotation marks. You can download a ready-made file under {csvTemplate|CSV template for Google Calendar}.</p>' }
       ],
       faq: [
         PHONE_FAQ_EN,
@@ -775,7 +775,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'birthdays', de: 'Aus einer Geburtstagsliste werden jährliche, ganztägige Termine. Die Liste zeigt sie mit Wiederholungs-Symbol (Beispieldaten).', en: 'A birthday list becomes yearly all-day events, shown with a repeat icon in the list (example data).' }, { name: 'privacy', de: 'Spalten mit Telefonnummern oder Geburtsdaten lassen sich vor dem Export weglassen oder kürzen.', en: 'Before anything reaches Google: columns with phone numbers or dates of birth can be left out or shortened.' }],
     tested: { de: '<p>Automatischer Test: Eine Excel-Datei mit echten Excel-Datumswerten (etwa 01.01.2025, 19:00 Uhr) wird mit Datum und Uhrzeit richtig gelesen. Aus der Geburtstagsvorlage mit sechs erfundenen Personen werden sechs jährliche, ganztägige Termine; wer am 29. Februar Geburtstag hat, erscheint 2026 und 2027 am 28. Februar und 2028 am 29. Februar.</p>', en: '<p>Automated test: an Excel file with real Excel date values (e.g. 01.01.2025, 7 pm) is read with the correct date and time. The birthday template with six invented people becomes six yearly all-day events; someone born on 29 February appears on 28 February in 2026 and 2027 and on 29 February in 2028.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'problems'],
-    related: ['convert', 'importFails', 'ics', 'undo'],
+    related: ['csvTemplate', 'convert', 'importFails', 'ics', 'undo'],
     de: {
       title: 'Excel-Geburtstagsliste in Google Kalender importieren',
       description: 'Geburtstage aus Excel als jährliche Termine in Google Kalender: Das Werkzeug wandelt die Liste im Browser in eine ICS-Datei um, ohne Upload.',
@@ -978,7 +978,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'check', de: 'Erst prüfen: Ungültige Daten, fehlende Titel oder vertauschte Uhrzeiten zeigt das Werkzeug mit Zeilennummer und Vorschlag.', en: 'Check first: invalid dates, missing titles or swapped times are shown with row number and a suggestion.' }, { name: 'privacy', de: 'Vor dem Umwandeln lassen sich Spalten mit Namen, Telefonnummern oder Geburtsdaten weglassen oder kürzen; darunter ordnest du jede Spalte einem Google-Feld zu.', en: 'Before converting, columns with names, phone numbers or dates of birth can be left out or shortened; below that you map each column to a Google field.' }, { name: 'csv', de: 'Dann als ICS (mit Serien und Zeitzone) oder als Google-CSV speichern.', en: 'Then save as ICS (with recurrence and time zone) or as Google CSV.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen Terminliste: 300 Zeilen, Semikolon als Trennzeichen, Windows-Zeichensatz, deutsche Spaltennamen. Das Werkzeug erkennt Zeichensatz, Trennzeichen und Spalten, macht daraus 300 Termine, kürzt Patientennamen auf Initialen und lässt Telefonnummern weg. Jede erzeugte ICS-Datei wird mit einem unabhängigen iCalendar-Leser (ical.js) gegengelesen. Bei mehrdeutigen Daten wie 03/04/2025 fragt das Werkzeug nach.</p>', en: '<p>Automated test with an invented event list: 300 rows, semicolon separator, Windows encoding, German column names. The tool detects encoding, separator and columns, turns them into 300 events, shortens patient names to initials and drops phone numbers. Every ICS file produced is read back with an independent iCalendar reader (ical.js). Ambiguous dates such as 03/04/2025 aren’t guessed; the tool asks.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'rfc5545'],
-    related: ['excel', 'ics', 'importFails', 'tooLarge'],
+    related: ['csvTemplate', 'excel', 'ics', 'importFails', 'tooLarge'],
     de: {
       title: 'CSV in ICS umwandeln: kostenlos und ohne Upload',
       description: 'CSV oder Excel in eine ICS-Kalenderdatei umwandeln, mit Zeitzone, Serien und Geburtstagen. Läuft im Browser, deine Daten bleiben auf deinem Gerät.',
@@ -1099,6 +1099,65 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Why does Google show “Processed zero events” after importing?', a: 'According to Google, often because Import was clicked twice. The events are then usually already there from the first click.' }
       ],
       cta: 'Prepare your next import safely'
+    }
+  },
+  // ------------------------------------------------------------------ CSV-Vorlage
+  csvTemplate: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [{ name: 'csv', de: 'Eigene Liste statt Vorlage: Das Werkzeug speichert sie mit „CSV für Excel“ in genau diesem Format (Beispieldaten).', en: 'Your own list instead of the template: the tool saves it in exactly this format with “CSV for Excel” (example data).' }],
+    tested: { de: '<p>Ein automatischer Test erzeugt die Vorlage, prüft die Spaltennamen gegen Googles Liste und liest die Datei wieder ein: ein Termin, richtiger Titel, richtiges Datum, richtige Uhrzeit.</p>', en: '<p>An automated test creates the template, checks the column names against Google’s list and reads the file back in: one event with the right title, date and time.</p>', files: ['tests/unit/table.test.ts'] },
+    sources: ['import', 'problems'],
+    related: ['importFails', 'excel', 'convert', 'ics'],
+    de: {
+      title: 'Google Kalender CSV-Vorlage: kostenlos herunterladen',
+      description: 'CSV-Vorlage für den Import in Google Kalender: herunterladen, ausfüllen, importieren. Mit allen Spalten, Datumsformat und Beispiel.',
+      h1: 'CSV-Vorlage für Google Kalender',
+      crumb: 'CSV-Vorlage',
+      teaser: 'Herunterladen, ausfüllen, importieren',
+      answer: '<strong><a href="/ics-editor/google-kalender-vorlage.csv" download>CSV-Vorlage herunterladen</a>, deine Termine eintragen, importieren.</strong> Die Datei hat die neun englischen Spaltennamen, die Google verlangt, und eine Beispielzeile. Pflicht sind nur „Subject“ (Titel) und „Start Date“ (Datum).',
+      stepsTitle: 'So füllst du die Vorlage aus',
+      steps: [
+        { name: 'Vorlage öffnen', text: 'Am einfachsten in Google Sheets. Die erste Zeile mit den Spaltennamen bleibt, wie sie ist.' },
+        { name: 'Termine eintragen', text: 'Eine Zeile pro Termin. Das Datum steht wie in Googles Beispiel als Monat/Tag/Jahr: Der 30. Mai 2020 ist 05/30/2020. Die Beispielzeile löschst du.' },
+        { name: 'Als CSV speichern und importieren', text: 'Mit Komma als Trennzeichen speichern. Dann in Google Kalender am Computer: Einstellungen → Importieren & Exportieren → Datei auswählen → Importieren.' }
+      ],
+      sections: [
+        { h2: 'Alle Spalten der Vorlage', html: '<div class="table-wrap"><table><thead><tr><th>Spalte</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>Subject</code></td><td>Titel, Pflicht</td><td>Final exam</td></tr><tr><td><code>Start Date</code></td><td>erster Tag, Pflicht</td><td>05/30/2020</td></tr><tr><td><code>Start Time</code></td><td>Beginn</td><td>10:00 AM</td></tr><tr><td><code>End Date</code></td><td>letzter Tag</td><td>05/30/2020</td></tr><tr><td><code>End Time</code></td><td>Ende</td><td>1:00 PM</td></tr><tr><td><code>All Day Event</code></td><td>ganztägig?</td><td><code>True</code> oder <code>False</code></td></tr><tr><td><code>Description</code></td><td>Beschreibung</td><td>freier Text</td></tr><tr><td><code>Location</code></td><td>Ort</td><td>"Columbia, Schermerhorn 614"</td></tr><tr><td><code>Private</code></td><td>privat?</td><td><code>True</code> oder <code>False</code></td></tr></tbody></table></div><p>Die Spaltennamen müssen englisch bleiben. Steht in einem Text ein Komma, gehört er in Anführungszeichen, wie beim Ort im Beispiel. Google Sheets erledigt das beim Speichern selbst.</p>' },
+        { h2: 'Du hast schon eine Liste?', html: '<p>Dann brauchst du die Vorlage nicht. Zieh deine CSV- oder Excel-Datei in den {tool|ICS Editor}: Er erkennt deutsche Spaltennamen, Semikolon und Daten wie 30.05.2020 und speichert alles im Google-Format. Für jährliche Termine nimm {excel|die Geburtstagsliste}, denn Google macht aus Serien in einer CSV einzelne Termine.</p>' }
+      ],
+      faq: [
+        { q: 'Welche Spalten sind Pflicht?', a: 'Laut Google nur „Subject“ und „Start Date“. Alle anderen Spalten sind freiwillig.' },
+        { q: 'Wie trage ich einen ganztägigen Termin ein?', a: 'In „All Day Event“ steht True. Die Uhrzeiten lässt du leer.' },
+        { q: 'Kann ich deutsche Spaltennamen verwenden?', a: 'Nein, Google verlangt englische. Der ICS Editor übersetzt deutsche Spaltennamen aber automatisch.' }
+      ],
+      cta: 'Eigene Liste ins Google-Format umwandeln'
+    },
+    en: {
+      title: 'Google Calendar CSV Template: Free Download',
+      description: 'CSV template for importing into Google Calendar: download it, fill it in, import it. With every column, the date format and an example.',
+      h1: 'CSV template for Google Calendar',
+      crumb: 'CSV template',
+      teaser: 'Download, fill in, import',
+      answer: '<strong><a href="/ics-editor/google-kalender-vorlage.csv" download>Download the CSV template</a>, enter your events and import it.</strong> The file has the nine column names Google expects and one example row. Only “Subject” (title) and “Start Date” are required.',
+      stepsTitle: 'How to fill in the template',
+      steps: [
+        { name: 'Open the template', text: 'Google Sheets is the easiest choice. Leave the first row with the column names as it is.' },
+        { name: 'Enter your events', text: 'One row per event. Write dates as month/day/year, as in Google’s example: 30 May 2020 is 05/30/2020. Delete the example row.' },
+        { name: 'Save as CSV and import', text: 'Save it with commas as separators. Then in Google Calendar on a computer: Settings → Import & export → select the file → Import.' }
+      ],
+      sections: [
+        { h2: 'Every column in the template', html: '<div class="table-wrap"><table><thead><tr><th>Column</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>Subject</code></td><td>title, required</td><td>Final exam</td></tr><tr><td><code>Start Date</code></td><td>first day, required</td><td>05/30/2020</td></tr><tr><td><code>Start Time</code></td><td>start</td><td>10:00 AM</td></tr><tr><td><code>End Date</code></td><td>last day</td><td>05/30/2020</td></tr><tr><td><code>End Time</code></td><td>end</td><td>1:00 PM</td></tr><tr><td><code>All Day Event</code></td><td>all day?</td><td><code>True</code> or <code>False</code></td></tr><tr><td><code>Description</code></td><td>notes</td><td>free text</td></tr><tr><td><code>Location</code></td><td>place</td><td>"Columbia, Schermerhorn 614"</td></tr><tr><td><code>Private</code></td><td>private?</td><td><code>True</code> or <code>False</code></td></tr></tbody></table></div><p>The column names have to stay in English. If a text contains a comma, put it in quotation marks, like the location in the example. Google Sheets does this for you when saving.</p>' },
+        { h2: 'Already have a list?', html: '<p>Then you don’t need the template. Drop your CSV or Excel file into the {tool|ICS Editor}: it recognises other column names, semicolons and dates like 30.05.2020 and saves everything in Google’s format. For yearly events, use {excel|the birthday list}, because Google turns series in a CSV into single events.</p>' }
+      ],
+      faq: [
+        { q: 'Which columns are required?', a: 'According to Google, only “Subject” and “Start Date”. All other columns are optional.' },
+        { q: 'How do I enter an all-day event?', a: 'Put True in “All Day Event” and leave the times empty.' },
+        { q: 'Can I use column names in another language?', a: 'No, Google requires English ones. The ICS Editor translates German column names automatically.' }
+      ],
+      cta: 'Convert your own list to Google’s format'
     }
   }
 };

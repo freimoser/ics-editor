@@ -44,7 +44,6 @@ button:disabled { cursor: default; opacity: .45; }
 .icon { vertical-align: middle; }
 .ok { color: var(--ok); } .warn { color: var(--warn); }
 .ok-text { color: var(--ok); font-weight: 600; }
-.source { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 .placeholder { background: var(--bad-soft); color: var(--bad); font-weight: 600; padding: 2px 6px; border-radius: 6px; }
 
 /* Typografie */
@@ -111,7 +110,7 @@ main.bare { padding: 0; }
 .answer { font-size: 19px; line-height: 1.55; margin: 0 0 12px; }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 .crumbs a { color: var(--muted); }
-.byline { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
+.byline { font-size: 14px; color: var(--muted); margin: 12px 0 24px; }
 .cta { border: 1px solid var(--line); background: var(--soft); border-radius: 14px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 28px 0; }
 .cta-text { flex: 1 1 260px; }
 .cta-title { font-weight: 600; font-size: 17px; }
