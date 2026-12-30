@@ -416,3 +416,15 @@ test('Ratgeber: Datei in der Ablagefläche wählen öffnet sie im Werkzeug, ohne
   const left = await page.evaluate(() => new Promise<number>((res) => { const r = indexedDB.open('ics-editor-handoff', 1); r.onsuccess = () => { const c = r.result.transaction('files').objectStore('files').count(); c.onsuccess = () => res(c.result); }; }));
   expect(left).toBe(0);
 });
+
+test('Ratgeber: ICS-Datei im Formular erstellen und herunterladen', async ({ page }) => {
+  await page.goto('ics-datei-erstellen/');
+  await page.getByLabel('Titel').fill('Probe');
+  await page.getByLabel('Datum').fill('2027-03-01');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'ICS-Datei herunterladen' }).click()]);
+  expect(dl.suggestedFilename()).toBe('termin.ics');
+  const fs = await import('node:fs');
+  const text = fs.readFileSync(await dl.path(), 'utf8');
+  expect(text).toContain('SUMMARY:Probe\r\n');
+  expect(text).toContain('DTSTART;VALUE=DATE:20270301\r\nDTEND;VALUE=DATE:20270302\r\n');
+});

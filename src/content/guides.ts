@@ -408,7 +408,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'start', de: 'Datei auf das Feld ziehen oder „Datei auswählen“. Die Datei wird im Browser gelesen und nicht hochgeladen.', en: 'Drop the file onto the box or click “Choose file”. The file is read in your browser and not uploaded.' }, { name: 'editor', de: 'Die geöffnete Datei: links die Kalender, in der Mitte die Termine im Monat, rechts ein Termin mit allen Angaben (Beispieldaten).', en: 'The opened file: calendars on the left, the events in the month in the middle, one event with all its details on the right (example data).' }, { name: 'mobile', de: 'Am Handy: Die Termine erscheinen als Liste mit Uhrzeit und Titel. Du siehst sie an, ohne sie in einen Kalender zu übernehmen (Beispieldaten).', en: 'On a phone: the events appear as a list with time and title, without being added to a calendar (example data).' }],
     tested: { de: '<p>Browser-Tests prüfen bei jeder Änderung: Beim Öffnen und Verarbeiten einer Datei entsteht keine einzige Netzwerkanfrage; am Handy mit 360 Pixel Breite lassen sich Tage antippen und Termine öffnen, ohne seitliches Scrollen; nach dem ersten Besuch funktioniert das Werkzeug auch offline.</p>', en: '<p>Browser tests check on every change: opening and processing a file causes not a single network request; on a phone 360 pixels wide you can tap days and open events without sideways scrolling; after the first visit the tool also works offline.</p>', files: ['tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'windowsMail', 'outlookImport', 'apple', 'import'],
-    related: ['ics', 'gexport', 'apple', 'convert'],
+    related: ['create', 'ics', 'gexport', 'apple', 'convert'],
     de: {
       title: 'ICS-Datei öffnen: Windows, Mac, Handy, auch ohne Outlook',
       description: 'ICS-Datei öffnen: unter Windows per Doppelklick in Outlook, am Mac in Apple Kalender oder ohne Programm im Browser, ohne Upload und auch am Handy.',
@@ -842,7 +842,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Vor dem Import ansehen: Kalender, Termine und das Bearbeitungsfeld für den gewählten Termin (Beispieldaten).', en: 'Look before importing: calendars, events and the editor for the selected event (example data).' }, { name: 'range', de: 'Größe prüfen: Das Exportfenster zeigt, ob alles in eine Datei unter 1 MB passt oder in wie viele Teile geteilt wird.', en: 'Check the size: the export window shows whether everything fits into one file under 1 MB or how many parts it needs.' }],
     tested: { de: '<p>Automatischer Test mit einem erfundenen Kalender von über 3 MB und mehr als 20.000 Terminen: Das Werkzeug liest ihn vollständig, mit Zeitzone. Jede Datei, die es schreibt, wird mit einem unabhängigen iCalendar-Leser (ical.js) geprüft; keine Zeile ist länger als 75 Byte, wie RFC 5545 es verlangt. Ein Browser-Test öffnet mehrere ICS-Dateien auf einmal und prüft, dass jede ein eigener Kalender wird.</p>', en: '<p>Automated test with an invented calendar of over 3 MB and more than 20,000 events: the tool reads it completely, including the time zone. Every file it writes is checked with an independent iCalendar reader (ical.js); no line is longer than 75 bytes, as RFC 5545 requires. A browser test opens several ICS files at once and checks that each becomes its own calendar.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['import', 'problems'],
-    related: ['outlook', 'tooLarge', 'split', 'convert'],
+    related: ['create', 'outlook', 'tooLarge', 'split', 'convert'],
     de: {
       title: 'ICS-Datei in Google Kalender importieren: so geht’s',
       description: 'ICS-Datei in Google Kalender importieren: am Computer über Einstellungen → Importieren. Was bei Fehlern, ZIP-Dateien und Dateien über 1 MB hilft.',
@@ -978,7 +978,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'check', de: 'Erst prüfen: Ungültige Daten, fehlende Titel oder vertauschte Uhrzeiten zeigt das Werkzeug mit Zeilennummer und Vorschlag.', en: 'Check first: invalid dates, missing titles or swapped times are shown with row number and a suggestion.' }, { name: 'privacy', de: 'Vor dem Umwandeln lassen sich Spalten mit Namen, Telefonnummern oder Geburtsdaten weglassen oder kürzen; darunter ordnest du jede Spalte einem Google-Feld zu.', en: 'Before converting, columns with names, phone numbers or dates of birth can be left out or shortened; below that you map each column to a Google field.' }, { name: 'csv', de: 'Dann als ICS (mit Serien und Zeitzone) oder als Google-CSV speichern.', en: 'Then save as ICS (with recurrence and time zone) or as Google CSV.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen Terminliste: 300 Zeilen, Semikolon als Trennzeichen, Windows-Zeichensatz, deutsche Spaltennamen. Das Werkzeug erkennt Zeichensatz, Trennzeichen und Spalten, macht daraus 300 Termine, kürzt Patientennamen auf Initialen und lässt Telefonnummern weg. Jede erzeugte ICS-Datei wird mit einem unabhängigen iCalendar-Leser (ical.js) gegengelesen. Bei mehrdeutigen Daten wie 03/04/2025 fragt das Werkzeug nach.</p>', en: '<p>Automated test with an invented event list: 300 rows, semicolon separator, Windows encoding, German column names. The tool detects encoding, separator and columns, turns them into 300 events, shortens patient names to initials and drops phone numbers. Every ICS file produced is read back with an independent iCalendar reader (ical.js). Ambiguous dates such as 03/04/2025 aren’t guessed; the tool asks.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'rfc5545'],
-    related: ['csvTemplate', 'excel', 'ics', 'importFails', 'tooLarge'],
+    related: ['create', 'csvTemplate', 'excel', 'ics', 'importFails', 'tooLarge'],
     de: {
       title: 'CSV in ICS umwandeln: kostenlos und ohne Upload',
       description: 'CSV oder Excel in eine ICS-Kalenderdatei umwandeln, mit Zeitzone, Serien und Geburtstagen. Läuft im Browser, deine Daten bleiben auf deinem Gerät.',
@@ -1101,6 +1101,66 @@ export const GUIDES: Record<string, GuideDef> = {
       cta: 'Prepare your next import safely'
     }
   },
+  // ------------------------------------------------------------------ ICS erstellen
+  create: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [{ name: 'birthdays', de: 'Viele Termine auf einmal: Aus einer Excel-Liste macht das Werkzeug eine ICS-Datei, hier mit Geburtstagen (Beispieldaten).', en: 'Many events at once: the tool turns an Excel list into an ICS file, here with birthdays (example data).' }],
+    tested: { de: '<p>Automatische Tests füllen das Formular aus und lesen die Datei mit einem unabhängigen iCalendar-Leser (ical.js): mit Uhrzeit, ganztägig, über Mitternacht und mit Sonderzeichen im Titel.</p>', en: '<p>Automated tests fill in the form and read the file with an independent iCalendar reader (ical.js): with a time, all-day, past midnight and with special characters in the title.</p>', files: ['tests/unit/single-event.test.ts', 'tests/e2e/tool.spec.ts'] },
+    sources: ['rfc5545', 'import'],
+    related: ['csvTemplate', 'convert', 'open', 'ics'],
+    de: {
+      title: 'ICS-Datei erstellen: online, kostenlos, ohne Anmeldung',
+      description: 'ICS-Datei online erstellen: Titel, Datum und Uhrzeit eintragen, herunterladen, verschicken. Mehrere Termine gehen über eine Excel-Liste.',
+      h1: 'ICS-Datei erstellen',
+      crumb: 'ICS erstellen',
+      teaser: 'Termin eintragen, Datei herunterladen',
+      answer: '<strong>Trag den Termin in das Formular ein und lade die ICS-Datei herunter.</strong> Du kannst sie per E-Mail verschicken oder in Google Kalender, Outlook und Apple Kalender importieren.',
+      stepsTitle: 'So geht es',
+      steps: [
+        { name: 'Termin eintragen', text: 'Titel und Datum genügen. Ohne Uhrzeit wird der Termin ganztägig, ohne Ende dauert er eine Stunde.' },
+        { name: 'Datei herunterladen', text: 'Sie heißt termin.ics und enthält genau diesen Termin.' },
+        { name: 'Verschicken oder importieren', text: 'Häng die Datei an eine E-Mail an oder öffne sie in deinem Kalender.' }
+      ],
+      sections: [
+        { h2: 'Mehrere Termine in einer ICS-Datei', html: '<p>Schreib die Termine in eine Excel- oder CSV-Liste, eine Zeile pro Termin, und zieh sie in den {tool|ICS Editor}. Er macht daraus eine einzige ICS-Datei. Als Ausgangspunkt eignet sich die {csvTemplate|CSV-Vorlage}, für Jahrestage {excel|die Geburtstagsliste}.</p>' },
+        { h2: 'ICS-Datei im Texteditor schreiben', html: '<p>Eine ICS-Datei ist reiner Text. Das hier ist ein vollständiger Termin:</p><pre><code>BEGIN:VCALENDAR<br>VERSION:2.0<br>PRODID:-//Beispiel//DE<br>BEGIN:VEVENT<br>UID:1@example.com<br>DTSTAMP:20270101T080000Z<br>DTSTART:20270301T090000Z<br>DTEND:20270301T100000Z<br>SUMMARY:Besprechung<br>END:VEVENT<br>END:VCALENDAR</code></pre><p>Speichere ihn als Text mit der Endung <code>.ics</code>. Das <code>Z</code> hinter der Uhrzeit bedeutet UTC, im deutschen Winter also eine Stunde weniger als auf der Uhr: 09:00 Uhr UTC ist 10:00 Uhr in Berlin. Alle Kürzel erklärt das {glossary|ICS-Glossar}.</p>' }
+      ],
+      faq: [
+        { q: 'Kann ich eine ICS-Datei am Handy erstellen?', a: 'Ja, das Formular funktioniert auch am Handy. Nur der Import in Google Kalender geht laut Google am Computer.' },
+        { q: 'Was passiert mit der Uhrzeit in anderen Ländern?', a: 'Die Datei speichert den genauen Zeitpunkt. Wer sie in einer anderen Zeitzone öffnet, sieht den Termin in seiner Ortszeit.' },
+        { q: 'Werden meine Angaben gespeichert?', a: 'Nein. Die Datei entsteht in deinem Browser, nichts wird hochgeladen.' }
+      ],
+      cta: 'Termin eintragen'
+    },
+    en: {
+      title: 'Create an ICS File Online: Free ICS Generator',
+      description: 'Create an ICS file online: enter title, date and time, download it and send it. For several events, use an Excel or CSV list instead.',
+      h1: 'Create an ICS file',
+      crumb: 'Create ICS',
+      teaser: 'Enter an event, download the file',
+      answer: '<strong>Enter the event in the form and download the ICS file.</strong> You can send it by email or import it into Google Calendar, Outlook and Apple Calendar.',
+      stepsTitle: 'How it works',
+      steps: [
+        { name: 'Enter the event', text: 'A title and a date are enough. Without a time the event is all-day, without an end it lasts one hour.' },
+        { name: 'Download the file', text: 'It is called event.ics and contains exactly this event.' },
+        { name: 'Send or import it', text: 'Attach the file to an email or open it in your calendar.' }
+      ],
+      sections: [
+        { h2: 'Several events in one ICS file', html: '<p>Put the events in an Excel or CSV list, one row per event, and drop it into the {tool|ICS Editor}. It turns them into a single ICS file. The {csvTemplate|CSV template} is a good starting point, for anniversaries use {excel|the birthday list}.</p>' },
+        { h2: 'Write an ICS file in a text editor', html: '<p>An ICS file is plain text. This is one complete event:</p><pre><code>BEGIN:VCALENDAR<br>VERSION:2.0<br>PRODID:-//Example//EN<br>BEGIN:VEVENT<br>UID:1@example.com<br>DTSTAMP:20270101T080000Z<br>DTSTART:20270301T090000Z<br>DTEND:20270301T100000Z<br>SUMMARY:Meeting<br>END:VEVENT<br>END:VCALENDAR</code></pre><p>Save it as text with the ending <code>.ics</code>. The <code>Z</code> after the time means UTC. The {glossary|ICS glossary} explains every term.</p>' }
+      ],
+      faq: [
+        { q: 'Can I create an ICS file on my phone?', a: 'Yes, the form works on phones too. Only the import into Google Calendar needs a computer, according to Google.' },
+        { q: 'What happens to the time in other countries?', a: 'The file stores the exact moment. Anyone opening it in another time zone sees the event in their local time.' },
+        { q: 'Is what I enter stored?', a: 'No. The file is created in your browser, nothing is uploaded.' }
+      ],
+      cta: 'Enter your event'
+    }
+  },
+
   // ------------------------------------------------------------------ CSV-Vorlage
   csvTemplate: {
     type: 'howto',
@@ -1110,7 +1170,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'csv', de: 'Eigene Liste statt Vorlage: Das Werkzeug speichert sie mit „CSV für Excel“ in genau diesem Format (Beispieldaten).', en: 'Your own list instead of the template: the tool saves it in exactly this format with “CSV for Excel” (example data).' }],
     tested: { de: '<p>Ein automatischer Test erzeugt die Vorlage, prüft die Spaltennamen gegen Googles Liste und liest die Datei wieder ein: ein Termin, richtiger Titel, richtiges Datum, richtige Uhrzeit.</p>', en: '<p>An automated test creates the template, checks the column names against Google’s list and reads the file back in: one event with the right title, date and time.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'problems'],
-    related: ['importFails', 'excel', 'convert', 'ics'],
+    related: ['create', 'importFails', 'excel', 'convert', 'ics'],
     de: {
       title: 'Google Kalender CSV-Vorlage: kostenlos herunterladen',
       description: 'CSV-Vorlage für den Import in Google Kalender: herunterladen, ausfüllen, importieren. Mit allen Spalten, Datumsformat und Beispiel.',

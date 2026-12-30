@@ -21,6 +21,7 @@ export const ROUTES = {
   open: { de: 'ics-datei-oeffnen/', en: 'en/open-ics-file/' },
   move: { de: 'termine-in-anderen-kalender-verschieben/', en: 'en/move-events-to-another-calendar/' },
   csvTemplate: { de: 'google-kalender-csv-vorlage/', en: 'en/google-calendar-csv-template/' },
+  create: { de: 'ics-datei-erstellen/', en: 'en/create-ics-file/' },
   undo: { de: 'google-kalender-import-rueckgaengig/', en: 'en/undo-google-calendar-import/' },
   guides: { de: 'ratgeber/', en: 'en/guides/' },
   glossary: { de: 'ics-glossar/', en: 'en/ics-glossary/' },
@@ -32,7 +33,7 @@ export const ROUTES = {
 
 export type PageKey = keyof typeof ROUTES;
 
-export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate'];
+export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate', 'create'];
 export const LEGAL: PageKey[] = ['imprint', 'privacy', 'terms'];
 /** indexierbare Infoseiten außerhalb der Ratgeber */
 export const INFO: PageKey[] = ['guides', 'glossary', 'about'];
