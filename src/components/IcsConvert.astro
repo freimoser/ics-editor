@@ -1,0 +1,64 @@
+---
+// Umwandler direkt im Ratgeber: ICS → Excel oder mehrere ICS → eine. Datei wählen, Ergebnis zurück, nur im Browser.
+import type { Lang } from '../i18n/routes';
+interface Props { lang: Lang; title: string; mode: 'excel' | 'merge' }
+const { lang, title, mode } = Astro.props;
+const de = lang === 'de', excel = mode === 'excel';
+const t = {
+  hint: excel
+    ? (de ? 'ICS-Datei oder Google-ZIP hierher ziehen oder auswählen. Nichts wird hochgeladen.' : 'Drop an ICS file or Google ZIP here or choose it. Nothing is uploaded.')
+    : (de ? 'Alle ICS-Dateien auf einmal hierher ziehen oder auswählen. Nichts wird hochgeladen.' : 'Drop all ICS files here at once or choose them. Nothing is uploaded.'),
+  go: excel ? (de ? 'Datei auswählen' : 'Choose file') : (de ? 'Dateien auswählen' : 'Choose files'),
+  done: de ? 'Fertig: {f}, Anzahl Termine: {n}' : 'Done: {f}, number of events: {n}',
+  none: de ? 'In dieser Datei stehen keine Termine. Bitte eine ICS- oder ZIP-Datei wählen.' : 'There are no events in this file. Please choose an ICS or ZIP file.',
+  file: excel ? (de ? 'termine.xlsx' : 'events.xlsx') : (de ? 'kalender-zusammen.ics' : 'merged-calendar.ics')
+};
+---
+<div class="cta guide-drop" data-convert={mode} data-lang={lang} data-done={t.done} data-none={t.none} data-file={t.file}>
+  <div class="cta-text">
+    <div class="cta-title">{title}</div>
+    <div>{t.hint}</div>
+    <div role="status"></div>
+  </div>
+  <label class="btn btn-primary btn-xl">{t.go}<input type="file" multiple class="sr-only" accept=".ics,.ical,.ifb,.zip,text/calendar" /></label>
+</div>
+
+<script>
+  import type { IcsCalendar } from '../lib/ics';
+  const box = document.querySelector<HTMLElement>('[data-convert]');
+  if (box) {
+    const status = box.querySelector('[role=status]')!;
+    const lang = box.dataset.lang as 'de' | 'en';
+    const convert = async (calendars: IcsCalendar[]): Promise<{ data: BlobPart; type: string; events: number }> => {
+      if (box.dataset.convert === 'merge') {
+        const r = (await import('../lib/ics-merge')).mergeIcs(calendars);
+        return { data: r.text, type: 'text/calendar;charset=utf-8', events: r.events };
+      }
+      const [{ icsRows }, { writeXlsx }] = await Promise.all([import('../lib/ics-to-xlsx'), import('../lib/xlsx')]);
+      const rows = icsRows(calendars, lang);
+      return { data: await writeXlsx(rows, lang === 'de' ? 'Termine' : 'Events') as BlobPart, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', events: rows.length - 1 };
+    };
+    const go = async (list?: FileList | null) => {
+      if (!list?.length) return;
+      const files = [...list];
+      status.textContent = '…';
+      try {
+        const { readIcsInputs } = await import('../lib/input');
+        const inputs = await Promise.all(files.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
+        const r = await convert(readIcsInputs(inputs).calendars);
+        if (!r.events) throw new Error('leer');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([r.data], { type: r.type }));
+        a.download = box.dataset.file!;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+        status.textContent = box.dataset.done!.replace('{n}', r.events.toLocaleString(lang)).replace('{f}', box.dataset.file!);
+      } catch { status.textContent = box.dataset.none!; }
+    };
+    const input = box.querySelector('input')!;
+    input.addEventListener('change', () => void go(input.files).then(() => { input.value = ''; }));
+    box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('on'); });
+    box.addEventListener('dragleave', () => box.classList.remove('on'));
+    box.addEventListener('drop', (e) => { e.preventDefault(); box.classList.remove('on'); void go(e.dataTransfer?.files); });
+  }
+</script>

@@ -115,7 +115,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'dupes', de: 'Duplikate beim Export weglassen: Das Werkzeug zählt Termine mit gleichem Titel, Beginn und Ende (hier 11 in einer Beispieldatei) und behält von jedem genau einen.', en: 'Leave duplicates out on export: the tool counts events with the same title, start and end (11 in this example file) and keeps exactly one of each.' }, { name: 'overview', de: 'Schon vor dem Export sichtbar: Die Datei-Info nennt je Kalender, wie viele Termine doppelt sind.', en: 'Visible before you export: file info shows how many events are duplicated in each calendar.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen Datei: zehn Termine, drei davon ein zweites Mal mit anderer Kennung (wie nach einem doppelten Import), ein ähnlicher Termin zu anderer Uhrzeit und eine Serie samt Einzeltermin zur selben Zeit. Ergebnis: Das Werkzeug zählt genau 3 Duplikate, lässt beim Export genau diese 3 weg und behält den ähnlichen Termin, die Serie und den Einzeltermin.</p>', en: '<p>Automated test with an invented file: ten events, three of them a second time with a different ID (as after a double import), a similar event at a different time, and a series plus a single event at the same time. Result: the tool counts exactly 3 duplicates, leaves exactly those 3 out on export, and keeps the similar event, the series and the single event.</p>', files: ['tests/unit/dupes.test.ts'] },
     sources: ['problems', 'gexport', 'import', 'delete', 'subscribe'],
-    related: ['subscribe', 'undo', 'gexport', 'importParts', 'outlook'],
+    related: ['merge', 'subscribe', 'undo', 'gexport', 'importParts', 'outlook'],
     de: {
       title: 'Doppelte Termine in Google Kalender löschen und vermeiden',
       description: 'Doppelte Termine in Google Kalender löschen: Ursache finden, Kalender exportieren, Duplikate automatisch entfernen und sauber neu importieren.',
@@ -662,7 +662,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Erkannte Kürzel: Links unter den Kalendern stehen die Kürzel, die das Werkzeug am Titelanfang gefunden hat, etwa RÖ, BB, NK (Beispieldaten).', en: 'Detected initials: below the calendars on the left are the initials the tool found at the start of titles, e.g. RÖ, BB, NK (example data).' }, { name: 'split', de: 'Ein Klick auf „Aufteilen“ macht aus jedem Kürzel einen eigenen Kalender mit Namen, Farbe und Anzahl der Termine.', en: 'One click on “Split” turns each set of initials into its own calendar with a name, a colour and its event count.' }, { name: 'month', de: 'Das Ergebnis: Jeder neue Kalender hat seine Farbe und kann einzeln exportiert und in Google importiert werden.', en: 'The result: every new calendar has its own colour and can be exported and imported into Google separately.' }],
     tested: { de: '<p>Automatischer Test mit einem erfundenen Praxiskalender: Das Werkzeug erkennt die Mitarbeiter-Kürzel am Titelanfang, verteilt die Termine nach Regeln auf Ziel-Kalender und erzeugt je Kalender gültige Dateien, ohne dass ein Termin verloren geht. Ein Browser-Test spielt dasselbe in der Oberfläche durch: aufteilen, Teile unter 950 KB herunterladen.</p>', en: '<p>Automated test with an invented practice calendar: the tool detects staff initials at the start of titles, distributes events to target calendars by rule and writes valid files per calendar without losing an event. A browser test runs the same steps in the interface: split, download parts under 950 KB.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['import', 'create', 'limits', 'problems'],
-    related: ['tooLarge', 'importParts', 'ics', 'undo'],
+    related: ['merge', 'tooLarge', 'importParts', 'ics', 'undo'],
     de: {
       title: 'Google Kalender aufteilen: ein Kalender pro Person',
       description: 'Einen großen Google Kalender auf mehrere Kalender oder Konten aufteilen, z. B. beim Umzug auf Workspace. Nach Kürzel, Stichwort oder Jahr.',
@@ -1060,7 +1060,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'birthdays', de: 'Viele Termine auf einmal: Aus einer Excel-Liste macht das Werkzeug eine ICS-Datei, hier mit Geburtstagen (Beispieldaten).', en: 'Many events at once: the tool turns an Excel list into an ICS file, here with birthdays (example data).' }],
     tested: { de: '<p>Automatische Tests füllen das Formular aus und lesen die Datei mit einem unabhängigen iCalendar-Leser (ical.js): mit Uhrzeit, ganztägig, über Mitternacht und mit Sonderzeichen im Titel.</p>', en: '<p>Automated tests fill in the form and read the file with an independent iCalendar reader (ical.js): with a time, all-day, past midnight and with special characters in the title.</p>', files: ['tests/unit/single-event.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'import'],
-    related: ['phone', 'toOutlook', 'csvTemplate', 'convert', 'open', 'ics'],
+    related: ['merge', 'phone', 'toOutlook', 'csvTemplate', 'convert', 'open', 'ics'],
     de: {
       title: 'ICS-Datei erstellen: online, kostenlos, ohne Anmeldung',
       description: 'ICS-Datei online erstellen: Titel, Datum und Uhrzeit eintragen, herunterladen, verschicken. Mehrere Termine gehen über eine Excel-Liste.',
@@ -1243,7 +1243,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [],
     tested: { de: '<p>Automatische Tests wandeln erfundene Kalender um und lesen die Excel-Datei wieder ein: Datum, Ortszeit, mehrtägige Termine und Wiederholungen stimmen. Ein Browser-Test prüft, dass dabei nichts ins Internet geht.</p>', en: '<p>Automated tests convert invented calendars and read the Excel file back in: dates, local times, multi-day events and repeats are correct. A browser test checks that nothing is sent to the internet.</p>', files: ['tests/unit/ics-to-xlsx.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'gexport'],
-    related: ['gexport', 'excel', 'convert', 'open'],
+    related: ['merge', 'gexport', 'excel', 'convert', 'open'],
     de: {
       title: 'ICS in Excel umwandeln: kostenlos, ohne Upload',
       description: 'ICS-Datei in Excel umwandeln: Datei auswählen, fertige Excel-Tabelle herunterladen. Kostenlos, ohne Anmeldung und ohne Upload.',
@@ -1407,6 +1407,62 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Have you tested this?', a: 'We checked the menu names in Thunderbird’s open source code on 30 December 2026. We haven’t tested with a real Thunderbird file yet.' }
       ],
       cta: 'Check or split your ICS file'
+    }
+  },
+
+  // ------------------------------------------------------------------ ICS zusammenfügen
+  merge: {
+    type: 'howto',
+    published: '2026-12-31',
+    updated: '2026-12-31',
+    checked: '2026-12-31',
+    figures: [],
+    tested: { de: '<p>Automatische Tests fügen erfundene Dateien zusammen und lesen das Ergebnis mit einem unabhängigen iCalendar-Leser (ical.js): Kein Termin fehlt, doppelte stehen nur einmal darin, Serien und ihre geänderten Einzeltermine bleiben erhalten.</p>', en: '<p>Automated tests merge invented files and read the result with an independent iCalendar reader (ical.js): no event is missing, duplicates appear only once, and series keep their changed occurrences.</p>', files: ['tests/unit/ics-merge.test.ts', 'tests/e2e/tool.spec.ts'] },
+    sources: ['rfc5545', 'import'],
+    related: ['split', 'dupes', 'ics', 'toExcel'],
+    de: {
+      title: 'ICS-Dateien zusammenfügen: online, ohne Upload',
+      description: 'Mehrere ICS-Dateien zu einer zusammenfügen: Dateien auswählen, eine Datei herunterladen. Doppelte Termine fallen weg, nichts wird hochgeladen.',
+      h1: 'Mehrere ICS-Dateien zusammenfügen',
+      crumb: 'ICS zusammenfügen',
+      teaser: 'Viele Dateien rein, eine raus',
+      answer: '<strong>Wähle alle ICS-Dateien auf einmal aus, und du bekommst eine einzige Datei mit allen Terminen.</strong> Kommt derselbe Termin in mehreren Dateien vor, steht er nur einmal darin.',
+      stepsTitle: 'So geht es',
+      steps: [
+        { name: 'Dateien auswählen', text: 'Markiere im Auswahlfenster mehrere Dateien, unter Windows mit gedrückter Strg-Taste, am Mac mit der Befehlstaste. Ein ZIP mit ICS-Dateien geht auch.' },
+        { name: 'Datei importieren', text: 'Der Browser lädt kalender-zusammen.ics herunter. Diese eine Datei importierst du in deinen Kalender.' }
+      ],
+      sections: [
+        { h2: 'Was dabei passiert', html: '<ul><li>Alle Termine landen in einem Kalender. Aus welcher Datei sie kamen, sieht man danach nicht mehr.</li><li>Als doppelt gelten Termine mit derselben Kennung (<code>UID</code>). Haben gleiche Termine verschiedene Kennungen, hilft {dupes|doppelte Termine löschen}.</li><li>Aufgaben (<code>VTODO</code>) werden nicht übernommen, nur Termine.</li></ul>' },
+        { h2: 'Für Google Kalender: auf die Größe achten', html: '<p>Google nimmt höchstens 1 MB pro Datei an. Wird die gemeinsame Datei größer, {tooLarge|teilst du sie wieder auf}. Du kannst deine Dateien auch einfach nacheinander in denselben Google Kalender importieren, dann musst du gar nichts zusammenfügen.</p>' }
+      ],
+      faq: [
+        { q: 'Kann ich ICS-Dateien im Texteditor zusammenfügen?', a: 'Ja, aber nicht durch einfaches Aneinanderhängen. Kopiere nur die Blöcke von BEGIN:VEVENT bis END:VEVENT in die erste Datei, vor die Zeile END:VCALENDAR.' },
+        { q: 'Kann ich die Kalender getrennt halten?', a: 'Ja. Öffne alle Dateien im ICS Editor, dort bleibt jede Datei ein eigener Kalender.' }
+      ],
+      cta: 'ICS-Dateien zusammenfügen'
+    },
+    en: {
+      title: 'Merge ICS Files Into One: Free, Online, No Upload',
+      description: 'Merge several ICS files into one: choose the files and download a single calendar file. Duplicates are dropped and nothing is uploaded.',
+      h1: 'Merge ICS files into one',
+      crumb: 'Merge ICS',
+      teaser: 'Many files in, one out',
+      answer: '<strong>Choose all your ICS files at once and you get a single file with every event.</strong> If the same event is in several files, it appears only once.',
+      stepsTitle: 'How it works',
+      steps: [
+        { name: 'Choose the files', text: 'Select several files in the dialog, holding Ctrl on Windows or Command on a Mac. A ZIP with ICS files works too.' },
+        { name: 'Import the result', text: 'Your browser downloads merged-calendar.ics. Import this one file into your calendar.' }
+      ],
+      sections: [
+        { h2: 'What happens to your events', html: '<ul><li>All events end up in one calendar. You can no longer tell which file they came from.</li><li>Events with the same identifier (<code>UID</code>) count as duplicates. If identical events have different identifiers, see {dupes|delete duplicate events}.</li><li>Tasks (<code>VTODO</code>) are left out, only events are merged.</li></ul>' },
+        { h2: 'For Google Calendar: watch the size', html: '<p>Google accepts at most 1 MB per file. If the merged file gets larger, {tooLarge|split it again}. You can also import your files one after another into the same Google calendar, then you don’t need to merge anything.</p>' }
+      ],
+      faq: [
+        { q: 'Can I merge ICS files in a text editor?', a: 'Yes, but not by simply joining them. Copy only the blocks from BEGIN:VEVENT to END:VEVENT into the first file, before the line END:VCALENDAR.' },
+        { q: 'Can I keep the calendars separate?', a: 'Yes. Open all files in the ICS Editor, where each file stays its own calendar.' }
+      ],
+      cta: 'Merge ICS files'
     }
   },
 
