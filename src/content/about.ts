@@ -32,6 +32,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 </ul>
 <h2>Zuletzt geändert</h2>
 <ul>
+<li><strong>30. Dezember 2026:</strong> neue Seiten zum direkten Loslegen: {create|ICS-Datei erstellen}, {toExcel|ICS in Excel umwandeln} und {csvTemplate|CSV-Vorlage}. Neue Ratgeber zu {toOutlook|Outlook}, {subscribe|Abonnieren}, {phone|iPhone und Android} und {thunderbird|Thunderbird}. Alle Ratgeber sind übersichtlicher.</li>
 <li><strong>25. November 2026:</strong> neue und überarbeitete Bilder mit Beschreibung; jeder Ratgeber zeigt jetzt, wie wir ihn geprüft haben, mit Link zu den Tests. {outlook|Outlook} und {apple|Apple Kalender} erklären jetzt auch das dauerhafte Abo per Link statt eines einmaligen Imports; {dupes|doppelte Termine} beginnt mit der Ursachensuche; {open|ICS-Datei öffnen} hat einen Abschnitt zu Windows. Microsoft- und Apple-Quellen dafür neu geprüft.</li>
 <li><strong>5. November 2026:</strong> neue Ratgeber {gexport|Google Kalender exportieren} (auch als Excel/CSV), {open|ICS-Datei öffnen} und {move|mehrere Termine verschieben}. Die Themen sind danach ausgewählt, wonach Menschen tatsächlich suchen.</li>
 <li><strong>4. November 2026:</strong> alle Google-Quellen erneut geprüft. Google nennt beim Workspace-Limit von 100.000 neuen Terminen jetzt eine Erholungszeit von möglicherweise mehreren Monaten. Das steht jetzt in {limits|Grenzen} und {tooLarge|Datei zu groß}. Der Löschweg in {undo|Import rückgängig} heißt jetzt „Kalender entfernen“ → „Löschen“.</li>
@@ -73,6 +74,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 </ul>
 <h2>Recent changes</h2>
 <ul>
+<li><strong>30 December 2026:</strong> new pages to get started right away: {create|create an ICS file}, {toExcel|ICS to Excel} and {csvTemplate|CSV template}. New guides on {toOutlook|Outlook}, {subscribe|subscribing}, {phone|iPhone and Android} and {thunderbird|Thunderbird}. All guides are easier to scan.</li>
 <li><strong>25 November 2026:</strong> new and revised screenshots with descriptions; every guide now shows how we checked it, with a link to the tests. {outlook|Outlook} and {apple|Apple Calendar} now also explain subscribing by link instead of a one-off import; {dupes|duplicate events} starts with finding the cause; {open|open an ICS file} has a Windows section. Microsoft and Apple sources checked again for this.</li>
 <li><strong>5 November 2026:</strong> new guides {gexport|export Google Calendar} (including Excel/CSV), {open|open an ICS file} and {move|move multiple events}, chosen by what people actually search for.</li>
 <li><strong>4 November 2026:</strong> all Google sources checked again. For the Workspace limit of 100,000 new events, Google now states a recovery time of possibly several months. This is now in {limits|limits} and {tooLarge|file too large}. The delete path in {undo|undo an import} is now “Remove calendar” → “Delete”.</li>
