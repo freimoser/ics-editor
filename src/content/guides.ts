@@ -408,7 +408,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'start', de: 'Datei auf das Feld ziehen oder „Datei auswählen“. Die Datei wird im Browser gelesen und nicht hochgeladen.', en: 'Drop the file onto the box or click “Choose file”. The file is read in your browser and not uploaded.' }, { name: 'editor', de: 'Die geöffnete Datei: links die Kalender, in der Mitte die Termine im Monat, rechts ein Termin mit allen Angaben (Beispieldaten).', en: 'The opened file: calendars on the left, the events in the month in the middle, one event with all its details on the right (example data).' }, { name: 'mobile', de: 'Am Handy: Die Termine erscheinen als Liste mit Uhrzeit und Titel. Du siehst sie an, ohne sie in einen Kalender zu übernehmen (Beispieldaten).', en: 'On a phone: the events appear as a list with time and title, without being added to a calendar (example data).' }],
     tested: { de: '<p>Browser-Tests prüfen bei jeder Änderung: Beim Öffnen und Verarbeiten einer Datei entsteht keine einzige Netzwerkanfrage; am Handy mit 360 Pixel Breite lassen sich Tage antippen und Termine öffnen, ohne seitliches Scrollen; nach dem ersten Besuch funktioniert das Werkzeug auch offline.</p>', en: '<p>Browser tests check on every change: opening and processing a file causes not a single network request; on a phone 360 pixels wide you can tap days and open events without sideways scrolling; after the first visit the tool also works offline.</p>', files: ['tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'windowsMail', 'outlookImport', 'apple', 'import'],
-    related: ['toExcel', 'toOutlook', 'create', 'ics', 'gexport', 'apple', 'convert'],
+    related: ['phone', 'toExcel', 'toOutlook', 'create', 'ics', 'gexport', 'apple', 'convert'],
     de: {
       title: 'ICS-Datei öffnen: Windows, Mac, Handy, auch ohne Outlook',
       description: 'ICS-Datei öffnen: unter Windows per Doppelklick in Outlook, am Mac in Apple Kalender oder ohne Programm im Browser, ohne Upload und auch am Handy.',
@@ -842,7 +842,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Vor dem Import ansehen: Kalender, Termine und das Bearbeitungsfeld für den gewählten Termin (Beispieldaten).', en: 'Look before importing: calendars, events and the editor for the selected event (example data).' }, { name: 'range', de: 'Größe prüfen: Das Exportfenster zeigt, ob alles in eine Datei unter 1 MB passt oder in wie viele Teile geteilt wird.', en: 'Check the size: the export window shows whether everything fits into one file under 1 MB or how many parts it needs.' }],
     tested: { de: '<p>Automatischer Test mit einem erfundenen Kalender von über 3 MB und mehr als 20.000 Terminen: Das Werkzeug liest ihn vollständig, mit Zeitzone. Jede Datei, die es schreibt, wird mit einem unabhängigen iCalendar-Leser (ical.js) geprüft; keine Zeile ist länger als 75 Byte, wie RFC 5545 es verlangt. Ein Browser-Test öffnet mehrere ICS-Dateien auf einmal und prüft, dass jede ein eigener Kalender wird.</p>', en: '<p>Automated test with an invented calendar of over 3 MB and more than 20,000 events: the tool reads it completely, including the time zone. Every file it writes is checked with an independent iCalendar reader (ical.js); no line is longer than 75 bytes, as RFC 5545 requires. A browser test opens several ICS files at once and checks that each becomes its own calendar.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['import', 'problems'],
-    related: ['create', 'outlook', 'tooLarge', 'split', 'convert'],
+    related: ['phone', 'create', 'outlook', 'tooLarge', 'split', 'convert'],
     de: {
       title: 'ICS-Datei in Google Kalender importieren: so geht’s',
       description: 'ICS-Datei in Google Kalender importieren: am Computer über Einstellungen → Importieren. Was bei Fehlern, ZIP-Dateien und Dateien über 1 MB hilft.',
@@ -1110,7 +1110,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'birthdays', de: 'Viele Termine auf einmal: Aus einer Excel-Liste macht das Werkzeug eine ICS-Datei, hier mit Geburtstagen (Beispieldaten).', en: 'Many events at once: the tool turns an Excel list into an ICS file, here with birthdays (example data).' }],
     tested: { de: '<p>Automatische Tests füllen das Formular aus und lesen die Datei mit einem unabhängigen iCalendar-Leser (ical.js): mit Uhrzeit, ganztägig, über Mitternacht und mit Sonderzeichen im Titel.</p>', en: '<p>Automated tests fill in the form and read the file with an independent iCalendar reader (ical.js): with a time, all-day, past midnight and with special characters in the title.</p>', files: ['tests/unit/single-event.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'import'],
-    related: ['toOutlook', 'csvTemplate', 'convert', 'open', 'ics'],
+    related: ['phone', 'toOutlook', 'csvTemplate', 'convert', 'open', 'ics'],
     de: {
       title: 'ICS-Datei erstellen: online, kostenlos, ohne Anmeldung',
       description: 'ICS-Datei online erstellen: Titel, Datum und Uhrzeit eintragen, herunterladen, verschicken. Mehrere Termine gehen über eine Excel-Liste.',
@@ -1231,7 +1231,7 @@ export const GUIDES: Record<string, GuideDef> = {
     checked: '2026-12-30',
     figures: [],
     sources: ['subscribe', 'icalAddress'],
-    related: ['outlook', 'apple', 'toOutlook', 'ics'],
+    related: ['phone', 'outlook', 'apple', 'toOutlook', 'ics'],
     de: {
       title: 'Google Kalender abonnieren: per Link, Outlook und iPhone',
       description: 'Kalender in Google abonnieren oder deinen Google Kalender in Outlook und Apple Kalender anzeigen: die kurzen Wege und was am Handy geht.',
@@ -1337,6 +1337,67 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Can Excel open ICS files directly?', a: 'You would only see the raw text with lines like DTSTART and SUMMARY. It becomes a table once it’s converted.' }
       ],
       cta: 'Convert ICS to Excel'
+    }
+  },
+
+  // ------------------------------------------------------------------ ICS am Handy
+  phone: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [{ name: 'mobile', de: 'Der ICS Editor am Handy: alle Termine der Datei als Liste (Beispieldaten).', en: 'The ICS Editor on a phone: every event in the file as a list (example data).' }],
+    sources: ['iphoneMail', 'iphoneSub', 'import'],
+    related: ['open', 'ics', 'subscribe', 'create'],
+    de: {
+      title: 'ICS-Datei auf iPhone und Android in den Kalender',
+      description: 'ICS-Datei am Handy in den Kalender übernehmen: am iPhone über die Mail-App, bei Android am besten über den Computer. Mit Hilfe bei Problemen.',
+      h1: 'ICS-Datei auf iPhone und Android importieren',
+      crumb: 'ICS am Handy',
+      teaser: 'iPhone, Android und Samsung',
+      answer: '<strong>Am iPhone schickst du dir die ICS-Datei per E-Mail und öffnest sie in der Mail-App von Apple.</strong> Auf Android kann die App von Google Kalender keine Dateien importieren. Dort machst du es einmal am Computer, danach stehen die Termine auch auf dem Handy.',
+      stepsTitle: 'iPhone und iPad',
+      steps: [
+        { name: 'Datei per E-Mail schicken', text: 'Häng die ICS-Datei an eine E-Mail an dich selbst.' },
+        { name: 'In Apples Mail-App öffnen', text: 'Nimm die App „Mail“ und tipp auf den Anhang. Apple nennt genau diesen Weg für den Import.' },
+        { name: 'Termine hinzufügen', text: 'Bestätige das Hinzufügen und wähl den Kalender aus.' }
+      ],
+      sections: [
+        { h2: 'Android mit Google Kalender', html: '<ol><li>Öffne <strong>calendar.google.com</strong> am Computer.</li><li>Zahnrad → „Einstellungen“ → „Importieren &amp; Exportieren“, dann die Datei auswählen und importieren.</li><li>Öffne die App am Handy. Mit demselben Google-Konto erscheinen die Termine dort nach dem Abgleich.</li></ol><p>Die Datei darf höchstens 1 MB groß sein. Größere {tooLarge|teilst du vorher auf}.</p>' },
+        { h2: 'Samsung Kalender', html: '<p>Auf Samsung-Handys wird beim Antippen der Datei oft der Samsung Kalender angeboten. So berichten es Nutzer, eine Anleitung von Samsung haben wir dazu nicht gefunden. Probier es deshalb zuerst mit einer Datei mit einem einzigen Termin aus. Achte darauf, in welches Konto gespeichert wird, sonst fehlen die Termine auf anderen Geräten.</p>' },
+        { h2: 'Datei nur ansehen', html: '<p>Willst du nur wissen, was in der Datei steht? Öffne sie im {tool|ICS Editor}. Das klappt auf jedem Handy im Browser und ändert keinen Kalender.</p>' },
+        { h2: 'Du hast einen Link statt einer Datei?', html: '<p>Dann ist ein Abo besser. Am iPhone: Kalender-App → „Kalender“ → „Kalender hinzufügen“ → „Kalenderabonnement hinzufügen“ und den Link einfügen. Für Google gilt: {subscribe|Kalender abonnieren} geht nur am Computer.</p>' }
+      ],
+      faq: [
+        { q: 'Warum passiert am iPhone beim Antippen nichts?', a: 'Aus Apps wie Gmail oder WhatsApp wird das Hinzufügen nicht immer angeboten. Schick dir die Datei per E-Mail und öffne sie in Apples App „Mail“.' },
+        { q: 'Warum sagt Android, dass es die Datei nicht öffnen kann?', a: 'Dann ist keine App installiert, die ICS-Dateien annimmt. Google Kalender importiert laut Google nur am Computer.' }
+      ],
+      cta: 'ICS-Datei hier ansehen'
+    },
+    en: {
+      title: 'Add an ICS File to Your iPhone or Android Calendar',
+      description: 'Add an ICS file to your phone’s calendar: on iPhone through the Mail app, on Android best through a computer. With help if it doesn’t work.',
+      h1: 'Import an ICS file on iPhone and Android',
+      crumb: 'ICS on phones',
+      teaser: 'iPhone, Android and Samsung',
+      answer: '<strong>On an iPhone, email the ICS file to yourself and open it in Apple’s Mail app.</strong> On Android, the Google Calendar app can’t import files. Do it once on a computer and the events show up on your phone as well.',
+      stepsTitle: 'iPhone and iPad',
+      steps: [
+        { name: 'Email the file', text: 'Attach the ICS file to an email to yourself.' },
+        { name: 'Open it in Apple’s Mail app', text: 'Use the “Mail” app and tap the attachment. This is the way Apple describes for importing.' },
+        { name: 'Add the events', text: 'Confirm adding them and choose the calendar.' }
+      ],
+      sections: [
+        { h2: 'Android with Google Calendar', html: '<ol><li>Open <strong>calendar.google.com</strong> on a computer.</li><li>Gear icon → “Settings” → “Import &amp; export”, then select the file and import it.</li><li>Open the app on your phone. With the same Google account, the events appear there after syncing.</li></ol><p>The file can be at most 1 MB. {tooLarge|Split larger files} first.</p>' },
+        { h2: 'Samsung Calendar', html: '<p>On Samsung phones, tapping the file often offers Samsung Calendar. That is what users report, we found no instructions from Samsung. So try it with a file that has a single event first. Check which account the events are saved to, otherwise they will be missing on your other devices.</p>' },
+        { h2: 'Just view the file', html: '<p>Only want to know what is in the file? Open it in the {tool|ICS Editor}. That works in the browser on any phone and doesn’t change any calendar.</p>' },
+        { h2: 'Got a link, not a file?', html: '<p>Then a subscription is better. On iPhone: Calendar app → “Calendars” → “Add Calendar” → “Add Subscription Calendar”, then paste the link. For Google, {subscribe|subscribing to a calendar} only works on a computer.</p>' }
+      ],
+      faq: [
+        { q: 'Why does nothing happen when I tap the file on my iPhone?', a: 'Apps such as Gmail or WhatsApp don’t always offer to add the events. Email the file to yourself and open it in Apple’s “Mail” app.' },
+        { q: 'Why does Android say it can’t open the file?', a: 'Then no installed app accepts ICS files. According to Google, Google Calendar only imports on a computer.' }
+      ],
+      cta: 'View your ICS file here'
     }
   },
 

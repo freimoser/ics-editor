@@ -24,6 +24,8 @@ export const SRC = {
   windowsMail: { url: 'https://support.microsoft.com/en-us/outlook/outlook-for-windows-the-future-of-mail-calendar-and-people-on-windows-11', de: 'Microsoft Support: Outlook für Windows ersetzt Mail und Kalender', en: 'Microsoft Support: Outlook for Windows – the future of Mail, Calendar and People' },
   subscribe: { url: 'https://support.google.com/calendar/answer/37100', de: 'Google Kalender-Hilfe: Kalender anderer abonnieren', en: 'Google Calendar Help: Subscribe to someone else’s calendar' },
   icalAddress: { url: 'https://support.google.com/calendar/answer/37648', de: 'Google Kalender-Hilfe: Kalender mit einem anderen Programm synchronisieren', en: 'Google Calendar Help: Sync your calendar with another computer application' },
+  iphoneMail: { url: 'https://support.apple.com/guide/iphone/set-up-mail-contacts-and-calendar-accounts-ipha0d932e96/ios', de: 'Apple Support: Mail-, Kontakt- und Kalenderaccounts auf dem iPhone', en: 'Apple Support: Set up mail, contacts, and calendar accounts on iPhone' },
+  iphoneSub: { url: 'https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios', de: 'Apple Support: Mehrere Kalender auf dem iPhone einrichten', en: 'Apple Support: Set up multiple calendars on iPhone' },
   icloudShare: { url: 'https://support.apple.com/guide/icloud/share-a-calendar-mm6b1a9479/icloud', de: 'Apple Support: Kalender auf iCloud.com teilen', en: 'Apple Support: Share a calendar on iCloud.com' },
   rfc5545: { url: 'https://www.rfc-editor.org/rfc/rfc5545', de: 'RFC 5545: iCalendar-Format', en: 'RFC 5545: Internet Calendaring and Scheduling (iCalendar)' }
 } as const;
