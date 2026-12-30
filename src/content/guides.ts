@@ -123,7 +123,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'dupes', de: 'Duplikate beim Export weglassen: Das Werkzeug zählt Termine mit gleichem Titel, Beginn und Ende (hier 11 in einer Beispieldatei) und behält von jedem genau einen.', en: 'Leave duplicates out on export: the tool counts events with the same title, start and end (11 in this example file) and keeps exactly one of each.' }, { name: 'overview', de: 'Schon vor dem Export sichtbar: Die Datei-Info nennt je Kalender, wie viele Termine doppelt sind.', en: 'Visible before you export: file info shows how many events are duplicated in each calendar.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen Datei: zehn Termine, drei davon ein zweites Mal mit anderer Kennung (wie nach einem doppelten Import), ein ähnlicher Termin zu anderer Uhrzeit und eine Serie samt Einzeltermin zur selben Zeit. Ergebnis: Das Werkzeug zählt genau 3 Duplikate, lässt beim Export genau diese 3 weg und behält den ähnlichen Termin, die Serie und den Einzeltermin.</p>', en: '<p>Automated test with an invented file: ten events, three of them a second time with a different ID (as after a double import), a similar event at a different time, and a series plus a single event at the same time. Result: the tool counts exactly 3 duplicates, leaves exactly those 3 out on export, and keeps the similar event, the series and the single event.</p>', files: ['tests/unit/dupes.test.ts'] },
     sources: ['problems', 'gexport', 'import', 'delete', 'subscribe'],
-    related: ['undo', 'gexport', 'importParts', 'outlook'],
+    related: ['subscribe', 'undo', 'gexport', 'importParts', 'outlook'],
     de: {
       title: 'Doppelte Termine in Google Kalender löschen und vermeiden',
       description: 'Doppelte Termine in Google Kalender löschen: Ursache finden, Kalender exportieren, Duplikate automatisch entfernen und sauber neu importieren.',
@@ -195,7 +195,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'So sieht eine geöffnete Kalenderdatei im ICS Editor aus: Bevor du sie in Google importierst, prüfst du Termine, Zeitraum und Größe (Beispieldaten).', en: 'This is what an opened calendar file looks like in the ICS Editor: before importing it into Google, you check events, date range and size (example data).' }, { name: 'range', de: 'Passt ein großer Outlook-Kalender nicht in eine Datei, bringen ein kürzerer Zeitraum und das automatische Aufteilen jeden Teil unter 1 MB.', en: 'A large Outlook calendar won’t fit in one file? A shorter date range and automatic splitting get every part under 1 MB.' }],
     tested: { de: '<p>Mit einer echten Outlook-Datei haben wir noch nicht getestet. Die Schritte in Outlook stammen aus der Microsoft-Hilfe, die wir am 25. November 2026 nachgelesen haben. Geprüft ist, was jede ICS-Datei betrifft: Das Werkzeug liest Dateien nach RFC 5545 vollständig, teilt sie verlustfrei unter 1 MB und jede geschriebene Datei wird mit einem unabhängigen iCalendar-Leser gegengelesen. Hast du eine Outlook-Datei, die nicht klappt? Schreib uns ({about|Über den ICS Editor}).</p>', en: '<p>We haven’t tested with a real Outlook file yet. The Outlook steps come from Microsoft’s help, which we read on 25 November 2026. What is tested applies to any ICS file: the tool reads files following RFC 5545 completely, splits them under 1 MB without loss, and every file it writes is read back with an independent iCalendar reader. Got an Outlook file that doesn’t work? Let us know via {about|About the ICS Editor}.</p>', files: ['tests/unit/ics.test.ts'] },
     sources: ['outlook', 'outlookPublish', 'subscribe', 'import', 'problems'],
-    related: ['toOutlook', 'ics', 'tooLarge', 'importParts', 'dupes'],
+    related: ['subscribe', 'toOutlook', 'ics', 'tooLarge', 'importParts', 'dupes'],
     de: {
       title: 'Outlook-Kalender in Google Kalender: Import oder Abo',
       description: 'Outlook-Kalender in Google Kalender: einmal als ICS importieren oder per ICS-Link dauerhaft abonnieren. Für klassisches und neues Outlook und Outlook.com.',
@@ -269,7 +269,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Alle exportierten Apple-Kalender zusammen prüfen: Links steht jeder Kalender mit seiner Terminzahl, in der Mitte der Monat (Beispieldaten).', en: 'Check all exported Apple calendars together: each calendar is listed on the left with its event count, the month in the middle (example data).' }, { name: 'overview', de: 'Vor dem Import Uhrzeiten absichern: Die Datei-Info zeigt je Kalender die Zeitzone, den Zeitraum und die Größe.', en: 'Rule out wrong times before importing: file info shows the time zone, date range and size of each calendar.' }],
     tested: { de: '<p>Mit einem echten Export aus Apple Kalender haben wir noch nicht getestet. Die Schritte am Mac und auf iCloud.com stammen aus der Apple-Hilfe, die wir am 25. November 2026 nachgelesen haben. Geprüft ist, was jede ICS-Datei betrifft: Mehrere ICS-Dateien auf einmal werden zu getrennten Kalendern, große Dateien werden verlustfrei unter 1 MB geteilt, und jede geschriebene Datei wird mit einem unabhängigen iCalendar-Leser gegengelesen.</p>', en: '<p>We haven’t tested with a real Apple Calendar export yet. The steps on the Mac and on iCloud.com come from Apple’s help, which we read on 25 November 2026. What is tested applies to any ICS file: several ICS files at once become separate calendars, large files are split under 1 MB without loss, and every file written is read back with an independent iCalendar reader.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['apple', 'icloudShare', 'subscribe', 'import', 'problems'],
-    related: ['outlook', 'ics', 'importParts', 'dupes'],
+    related: ['subscribe', 'outlook', 'ics', 'importParts', 'dupes'],
     de: {
       title: 'Apple Kalender in Google Kalender: Import oder Abo',
       description: 'Apple-Kalender in Google Kalender: vom Mac als ICS exportieren und importieren oder einen iCloud-Kalender per Link dauerhaft abonnieren.',
@@ -1170,7 +1170,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Vor dem Import nachsehen, was in der Datei steckt: Kalender links, Termine in der Mitte (Beispieldaten).', en: 'See what is in the file before importing: calendars on the left, events in the middle (example data).' }],
     tested: { de: '<p>Die Klickwege stammen aus der Microsoft-Hilfe, in Outlook selbst haben wir sie noch nicht getestet. Geprüft ist unser Teil: Jede Datei, die der ICS Editor schreibt, liest ein unabhängiger iCalendar-Leser (ical.js) fehlerfrei.</p>', en: '<p>The click paths come from Microsoft’s help, we haven’t tested them in Outlook ourselves yet. Our part is tested: every file the ICS Editor writes is read without errors by an independent iCalendar reader (ical.js).</p>', files: ['tests/unit/ics.test.ts'] },
     sources: ['outlookNew', 'outlookClassic', 'outlookImport', 'outlookMac'],
-    related: ['open', 'create', 'outlook', 'gexport'],
+    related: ['subscribe', 'open', 'create', 'outlook', 'gexport'],
     de: {
       title: 'ICS-Datei in Outlook importieren: neu, classic, Mac, Web',
       description: 'ICS-Datei in Outlook importieren: der kurze Weg für das neue Outlook, Outlook classic, Outlook im Web und Outlook für Mac.',
@@ -1220,6 +1220,67 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Can I import a Google calendar to Outlook?', a: 'Yes. Export it from Google Calendar. You get a ZIP file with one ICS file per calendar. Unzip it and import each file separately.' }
       ],
       cta: 'Look inside your ICS file first'
+    }
+  },
+
+  // ------------------------------------------------------------------ Kalender abonnieren
+  subscribe: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [],
+    sources: ['subscribe', 'icalAddress'],
+    related: ['outlook', 'apple', 'toOutlook', 'ics'],
+    de: {
+      title: 'Google Kalender abonnieren: per Link, Outlook und iPhone',
+      description: 'Kalender in Google abonnieren oder deinen Google Kalender in Outlook und Apple Kalender anzeigen: die kurzen Wege und was am Handy geht.',
+      h1: 'Google Kalender abonnieren',
+      crumb: 'Abonnieren',
+      teaser: 'Per Link hinzufügen oder weitergeben',
+      answer: '<strong>Öffne Google Kalender am Computer im Browser, klick links bei „Weitere Kalender“ auf das Plus, dann auf „Per URL“, und füg den Link ein.</strong> In der Google-Kalender-App auf Android, iPhone und iPad geht das laut Google nicht.',
+      stepsTitle: 'Einen Kalender per Link abonnieren',
+      steps: [
+        { name: 'Link kopieren', text: 'Du brauchst die öffentliche Adresse des Kalenders. Bei Vereinen und Schulen heißt sie oft „iCal“ oder „ICS-Link“.' },
+        { name: 'In Google einfügen', text: 'Am Computer: „Weitere Kalender“ → Plus → „Per URL“ → Link einfügen.' },
+        { name: 'Hinzufügen', text: 'Auf „Kalender hinzufügen“ klicken. Der Kalender steht dann links unter „Weitere Kalender“.' }
+      ],
+      sections: [
+        { h2: 'Den Google Kalender einer anderen Person abonnieren', html: '<p>Hier genügt die E-Mail-Adresse: „Weitere Kalender“ → Plus → „Kalender abonnieren“. Ist der Kalender noch nicht für dich freigegeben, bekommt die Person eine Anfrage per E-Mail. Danach erscheint er laut Google auch in der App.</p>' },
+        { h2: 'Deinen Google Kalender in Outlook oder Apple Kalender anzeigen', html: '<ol><li>In Google Kalender am Computer: Zahnrad → „Einstellungen“, links den Kalender anklicken.</li><li>Unter „Kalender integrieren“ die „Privatadresse im iCal-Format“ kopieren.</li><li>Den Link im anderen Programm als Abo einfügen. In Outlook: „Kalender hinzufügen“ → „Aus dem Internet abonnieren“.</li></ol><p>So kannst du die Termine dort ansehen, aber nicht ändern. Gib die Privatadresse nicht weiter: Wer sie hat, kann deinen Kalender lesen. Ist es doch passiert, erzeugst du mit „Zurücksetzen“ eine neue.</p>' },
+        { h2: 'Wenn das Abonnieren nicht funktioniert', html: '<ul><li><strong>Du bist in der App:</strong> Wechsle an den Computer in den Browser.</li><li><strong>Der Kalender ist nicht öffentlich:</strong> Per Link nimmt Google nur öffentliche Kalender an.</li><li><strong>Du hast eine Datei statt eines Links:</strong> Eine ICS-Datei wird {ics|importiert}, nicht abonniert.</li><li><strong>Du hast eine E-Mail-Adresse eingegeben:</strong> Das geht nur bei Google-Kalendern. Für {outlook|Outlook} und {apple|Apple Kalender} brauchst du den Link.</li></ul>' }
+      ],
+      faq: [
+        { q: 'Was ist der Unterschied zwischen Abonnieren und Importieren?', a: 'Ein Abo zeigt spätere Änderungen an, du kannst die Termine aber nicht bearbeiten. Ein Import kopiert die Termine einmal, danach gehören sie dir.' },
+        { q: 'Wie beende ich ein Abo?', a: 'Zum Ausblenden nimmst du links unter „Weitere Kalender“ den Haken weg. Zum Entfernen öffnest du die Einstellungen des Kalenders und bestellst ihn dort ab.' },
+        { q: 'Warum finde ich die Privatadresse nicht?', a: 'Bei Konten von Arbeit oder Schule kann die Administration das Freigeben gesperrt haben, schreibt Google.' }
+      ],
+      cta: 'Du hast eine ICS-Datei? Hier ansehen'
+    },
+    en: {
+      title: 'Subscribe to a Google Calendar: Link, Outlook, iPhone',
+      description: 'Subscribe to a calendar in Google, or show your Google Calendar in Outlook and Apple Calendar: the short steps and what works on a phone.',
+      h1: 'Subscribe to a calendar in Google Calendar',
+      crumb: 'Subscribe',
+      teaser: 'Add by link or share your own',
+      answer: '<strong>Open Google Calendar in a browser on a computer, click the plus next to “Other calendars”, choose “From URL” and paste the link.</strong> According to Google, this doesn’t work in the Google Calendar app on Android, iPhone or iPad.',
+      stepsTitle: 'Subscribe to a calendar by link',
+      steps: [
+        { name: 'Copy the link', text: 'You need the calendar’s public address. Clubs and schools often call it “iCal” or “ICS link”.' },
+        { name: 'Paste it into Google', text: 'On a computer: “Other calendars” → plus → “From URL” → paste the link.' },
+        { name: 'Add it', text: 'Click “Add calendar”. The calendar then appears on the left under “Other calendars”.' }
+      ],
+      sections: [
+        { h2: 'Subscribe to another person’s Google calendar', html: '<p>Their email address is enough: “Other calendars” → plus → “Subscribe to calendar”. If the calendar isn’t shared with you yet, the person gets a request by email. According to Google, it then also appears in the app.</p>' },
+        { h2: 'Show your Google Calendar in Outlook or Apple Calendar', html: '<ol><li>In Google Calendar on a computer: gear icon → “Settings”, then click the calendar on the left.</li><li>Under “Integrate calendar”, copy the “Secret address in iCal format”.</li><li>Paste the link as a subscription in the other app. In Outlook: “Add calendar” → “Subscribe from web”.</li></ol><p>You can view the events there but not change them. Keep the secret address to yourself: anyone who has it can read your calendar. If it got out, click “Reset” to create a new one.</p>' },
+        { h2: 'If subscribing doesn’t work', html: '<ul><li><strong>You are in the app:</strong> switch to a browser on a computer.</li><li><strong>The calendar isn’t public:</strong> by link, Google only accepts public calendars.</li><li><strong>You have a file, not a link:</strong> an ICS file is {ics|imported}, not subscribed to.</li><li><strong>You entered an email address:</strong> that only works for Google calendars. For {outlook|Outlook} and {apple|Apple Calendar} you need the link.</li></ul>' }
+      ],
+      faq: [
+        { q: 'What is the difference between subscribing and importing?', a: 'A subscription shows later changes, but you can’t edit the events. An import copies the events once, and then they are yours.' },
+        { q: 'How do I stop a subscription?', a: 'To hide it, untick the calendar under “Other calendars” on the left. To remove it, open the calendar’s settings and unsubscribe there.' },
+        { q: 'Why can’t I find the secret address?', a: 'For work or school accounts, the administrator may not allow sharing, according to Google.' }
+      ],
+      cta: 'Got an ICS file? Look inside'
     }
   },
 

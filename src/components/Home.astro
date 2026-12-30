@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tool from './tool/Tool';
-import { GUIDES as KEYS, path, url, type Lang } from '../i18n/routes';
+import { TOP, path, url, type Lang } from '../i18n/routes';
 import { GUIDES } from '../content/guides';
 import { HOME } from '../content/home';
 import { SRC, STAND, PAGE_UPDATED } from '../content/sources';
@@ -81,7 +81,7 @@ const schema = [
   <section id="ratgeber" aria-labelledby="guides" class="mt-xl home-extra">
     <h2 id="guides">{c.guidesTitle}</h2>
     <div class="guide-grid related">
-      {KEYS.map((k) => <a href={path(k, lang)}><strong>{GUIDES[k][lang].h1}</strong><span>{GUIDES[k][lang].teaser}</span></a>)}
+      {TOP.map((k) => <a href={path(k, lang)}><strong>{GUIDES[k][lang].h1}</strong><span>{GUIDES[k][lang].teaser}</span></a>)}
     </div>
     <p><a href={path('guides', lang)}>{lang === 'de' ? 'Alle Ratgeber im Überblick →' : 'All guides at a glance →'}</a></p>
   </section>

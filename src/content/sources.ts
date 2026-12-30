@@ -23,6 +23,7 @@ export const SRC = {
   outlookMac: { url: 'https://support.microsoft.com/en-us/outlook/import-ical-items-into-outlook-for-mac', de: 'Microsoft Support: iCal-Elemente in Outlook für Mac importieren', en: 'Microsoft Support: Import iCal items into Outlook for Mac' },
   windowsMail: { url: 'https://support.microsoft.com/en-us/outlook/outlook-for-windows-the-future-of-mail-calendar-and-people-on-windows-11', de: 'Microsoft Support: Outlook für Windows ersetzt Mail und Kalender', en: 'Microsoft Support: Outlook for Windows – the future of Mail, Calendar and People' },
   subscribe: { url: 'https://support.google.com/calendar/answer/37100', de: 'Google Kalender-Hilfe: Kalender anderer abonnieren', en: 'Google Calendar Help: Subscribe to someone else’s calendar' },
+  icalAddress: { url: 'https://support.google.com/calendar/answer/37648', de: 'Google Kalender-Hilfe: Kalender mit einem anderen Programm synchronisieren', en: 'Google Calendar Help: Sync your calendar with another computer application' },
   icloudShare: { url: 'https://support.apple.com/guide/icloud/share-a-calendar-mm6b1a9479/icloud', de: 'Apple Support: Kalender auf iCloud.com teilen', en: 'Apple Support: Share a calendar on iCloud.com' },
   rfc5545: { url: 'https://www.rfc-editor.org/rfc/rfc5545', de: 'RFC 5545: iCalendar-Format', en: 'RFC 5545: Internet Calendaring and Scheduling (iCalendar)' }
 } as const;
@@ -41,4 +42,4 @@ export function day(iso: string, lang: 'de' | 'en'): string {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 /** Letzte inhaltliche Änderung von Startseite und Über-Seite */
-export const PAGE_UPDATED = { home: '2026-11-05', about: '2026-11-25', guides: '2026-12-30', glossary: '2026-10-26' };
+export const PAGE_UPDATED = { home: '2026-12-30', about: '2026-11-25', guides: '2026-12-30', glossary: '2026-10-26' };
