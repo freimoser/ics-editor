@@ -26,6 +26,7 @@ export const ROUTES = {
   subscribe: { de: 'google-kalender-abonnieren/', en: 'en/subscribe-to-google-calendar/' },
   toExcel: { de: 'ics-in-excel-umwandeln/', en: 'en/ics-to-excel-converter/' },
   phone: { de: 'ics-datei-iphone-android/', en: 'en/ics-file-iphone-android/' },
+  thunderbird: { de: 'thunderbird-kalender-ics/', en: 'en/thunderbird-calendar-ics/' },
   undo: { de: 'google-kalender-import-rueckgaengig/', en: 'en/undo-google-calendar-import/' },
   guides: { de: 'ratgeber/', en: 'en/guides/' },
   glossary: { de: 'ics-glossar/', en: 'en/ics-glossary/' },
@@ -37,7 +38,7 @@ export const ROUTES = {
 
 export type PageKey = keyof typeof ROUTES;
 
-export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate', 'create', 'toOutlook', 'subscribe', 'toExcel', 'phone'];
+export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate', 'create', 'toOutlook', 'subscribe', 'toExcel', 'phone', 'thunderbird'];
 /** meistgesuchte Ratgeber: Startseite (alle) und Fußzeile (die ersten sechs); der Rest steht in der Übersicht */
 export const TOP: PageKey[] = ['tooLarge', 'ics', 'create', 'open', 'csvTemplate', 'toOutlook', 'outlook', 'subscribe', 'toExcel'];
 export const LEGAL: PageKey[] = ['imprint', 'privacy', 'terms'];

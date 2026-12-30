@@ -269,7 +269,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Alle exportierten Apple-Kalender zusammen prüfen: Links steht jeder Kalender mit seiner Terminzahl, in der Mitte der Monat (Beispieldaten).', en: 'Check all exported Apple calendars together: each calendar is listed on the left with its event count, the month in the middle (example data).' }, { name: 'overview', de: 'Vor dem Import Uhrzeiten absichern: Die Datei-Info zeigt je Kalender die Zeitzone, den Zeitraum und die Größe.', en: 'Rule out wrong times before importing: file info shows the time zone, date range and size of each calendar.' }],
     tested: { de: '<p>Mit einem echten Export aus Apple Kalender haben wir noch nicht getestet. Die Schritte am Mac und auf iCloud.com stammen aus der Apple-Hilfe, die wir am 25. November 2026 nachgelesen haben. Geprüft ist, was jede ICS-Datei betrifft: Mehrere ICS-Dateien auf einmal werden zu getrennten Kalendern, große Dateien werden verlustfrei unter 1 MB geteilt, und jede geschriebene Datei wird mit einem unabhängigen iCalendar-Leser gegengelesen.</p>', en: '<p>We haven’t tested with a real Apple Calendar export yet. The steps on the Mac and on iCloud.com come from Apple’s help, which we read on 25 November 2026. What is tested applies to any ICS file: several ICS files at once become separate calendars, large files are split under 1 MB without loss, and every file written is read back with an independent iCalendar reader.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['apple', 'icloudShare', 'subscribe', 'import', 'problems'],
-    related: ['subscribe', 'outlook', 'ics', 'importParts', 'dupes'],
+    related: ['thunderbird', 'subscribe', 'outlook', 'ics', 'importParts', 'dupes'],
     de: {
       title: 'Apple Kalender in Google Kalender: Import oder Abo',
       description: 'Apple-Kalender in Google Kalender: vom Mac als ICS exportieren und importieren oder einen iCloud-Kalender per Link dauerhaft abonnieren.',
@@ -842,7 +842,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Vor dem Import ansehen: Kalender, Termine und das Bearbeitungsfeld für den gewählten Termin (Beispieldaten).', en: 'Look before importing: calendars, events and the editor for the selected event (example data).' }, { name: 'range', de: 'Größe prüfen: Das Exportfenster zeigt, ob alles in eine Datei unter 1 MB passt oder in wie viele Teile geteilt wird.', en: 'Check the size: the export window shows whether everything fits into one file under 1 MB or how many parts it needs.' }],
     tested: { de: '<p>Automatischer Test mit einem erfundenen Kalender von über 3 MB und mehr als 20.000 Terminen: Das Werkzeug liest ihn vollständig, mit Zeitzone. Jede Datei, die es schreibt, wird mit einem unabhängigen iCalendar-Leser (ical.js) geprüft; keine Zeile ist länger als 75 Byte, wie RFC 5545 es verlangt. Ein Browser-Test öffnet mehrere ICS-Dateien auf einmal und prüft, dass jede ein eigener Kalender wird.</p>', en: '<p>Automated test with an invented calendar of over 3 MB and more than 20,000 events: the tool reads it completely, including the time zone. Every file it writes is checked with an independent iCalendar reader (ical.js); no line is longer than 75 bytes, as RFC 5545 requires. A browser test opens several ICS files at once and checks that each becomes its own calendar.</p>', files: ['tests/unit/ics.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['import', 'problems'],
-    related: ['phone', 'create', 'outlook', 'tooLarge', 'split', 'convert'],
+    related: ['thunderbird', 'phone', 'create', 'outlook', 'tooLarge', 'split', 'convert'],
     de: {
       title: 'ICS-Datei in Google Kalender importieren: so geht’s',
       description: 'ICS-Datei in Google Kalender importieren: am Computer über Einstellungen → Importieren. Was bei Fehlern, ZIP-Dateien und Dateien über 1 MB hilft.',
@@ -1170,7 +1170,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'editor', de: 'Vor dem Import nachsehen, was in der Datei steckt: Kalender links, Termine in der Mitte (Beispieldaten).', en: 'See what is in the file before importing: calendars on the left, events in the middle (example data).' }],
     tested: { de: '<p>Die Klickwege stammen aus der Microsoft-Hilfe, in Outlook selbst haben wir sie noch nicht getestet. Geprüft ist unser Teil: Jede Datei, die der ICS Editor schreibt, liest ein unabhängiger iCalendar-Leser (ical.js) fehlerfrei.</p>', en: '<p>The click paths come from Microsoft’s help, we haven’t tested them in Outlook ourselves yet. Our part is tested: every file the ICS Editor writes is read without errors by an independent iCalendar reader (ical.js).</p>', files: ['tests/unit/ics.test.ts'] },
     sources: ['outlookNew', 'outlookClassic', 'outlookImport', 'outlookMac'],
-    related: ['subscribe', 'open', 'create', 'outlook', 'gexport'],
+    related: ['thunderbird', 'subscribe', 'open', 'create', 'outlook', 'gexport'],
     de: {
       title: 'ICS-Datei in Outlook importieren: neu, classic, Mac, Web',
       description: 'ICS-Datei in Outlook importieren: der kurze Weg für das neue Outlook, Outlook classic, Outlook im Web und Outlook für Mac.',
@@ -1231,7 +1231,7 @@ export const GUIDES: Record<string, GuideDef> = {
     checked: '2026-12-30',
     figures: [],
     sources: ['subscribe', 'icalAddress'],
-    related: ['phone', 'outlook', 'apple', 'toOutlook', 'ics'],
+    related: ['thunderbird', 'phone', 'outlook', 'apple', 'toOutlook', 'ics'],
     de: {
       title: 'Google Kalender abonnieren: per Link, Outlook und iPhone',
       description: 'Kalender in Google abonnieren oder deinen Google Kalender in Outlook und Apple Kalender anzeigen: die kurzen Wege und was am Handy geht.',
@@ -1398,6 +1398,65 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Why does Android say it can’t open the file?', a: 'Then no installed app accepts ICS files. According to Google, Google Calendar only imports on a computer.' }
       ],
       cta: 'View your ICS file here'
+    }
+  },
+
+  // ------------------------------------------------------------------ Thunderbird
+  thunderbird: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [{ name: 'range', de: 'Kalender aus Thunderbird zu groß für Google? Das Werkzeug teilt ihn in Dateien unter 1 MB (Beispieldaten).', en: 'Thunderbird calendar too large for Google? The tool splits it into files under 1 MB (example data).' }],
+    sources: ['thunderbird', 'import', 'icalAddress'],
+    related: ['ics', 'subscribe', 'toOutlook', 'tooLarge'],
+    de: {
+      title: 'Thunderbird-Kalender: ICS importieren und exportieren',
+      description: 'ICS-Datei in den Thunderbird-Kalender importieren oder deinen Kalender als ICS exportieren, zum Beispiel für Google Kalender. Kurz erklärt.',
+      h1: 'ICS-Datei in Thunderbird importieren und exportieren',
+      crumb: 'Thunderbird',
+      teaser: 'ICS importieren, exportieren, zu Google umziehen',
+      answer: '<strong>In Thunderbird findest du beides im Menü „Termine und Aufgaben“: „Importieren…“ holt eine ICS-Datei herein, „Exportieren…“ speichert einen Kalender als Datei.</strong> Siehst du keine Menüleiste, drück unter Windows und Linux die Alt-Taste.',
+      stepsTitle: 'ICS-Datei importieren',
+      steps: [
+        { name: 'Menü öffnen', text: '„Termine und Aufgaben“ → „Importieren…“ wählen.' },
+        { name: 'Datei auswählen', text: 'Die ICS-Datei auf deinem Computer öffnen.' },
+        { name: 'Kalender wählen', text: 'Thunderbird fragt, in welchen Kalender die Einträge sollen. Leg vorher einen eigenen an, dann kannst du ihn bei Bedarf wieder löschen.' }
+      ],
+      sections: [
+        { h2: 'Thunderbird-Kalender zu Google umziehen', html: '<ol><li>In Thunderbird „Termine und Aufgaben“ → „Exportieren…“ wählen und den Kalender als ICS-Datei speichern.</li><li>Die Datei im {tool|ICS Editor} prüfen. Ist sie größer als 1 MB, {tooLarge|teilt er sie auf}.</li><li>Am Computer {ics|in Google Kalender importieren}.</li></ol>' },
+        { h2: 'Google Kalender in Thunderbird anzeigen', html: '<p>Hier ist ein Abo besser als eine Datei, weil Änderungen nachkommen. Kopiere in Google die Privatadresse deines Kalenders ({subscribe|so findest du sie}). In Thunderbird wählst du „Kalender hinzufügen…“, dann einen Kalender im Netzwerk, und fügst die Adresse ein. Du kannst die Termine dort ansehen, aber nicht ändern.</p>' },
+        { h2: 'Wenn der Import scheitert', html: '<ul><li><strong>„Es gibt keine importierbaren Einträge in der Datei“:</strong> Die Datei ist leer oder enthält keine Termine. {open|Öffne sie} im ICS Editor und sieh nach.</li><li><strong>Einige Einträge fehlen:</strong> Thunderbird nennt die Zahl der Einträge, die nicht importiert wurden. Öffne die Datei im ICS Editor, speichere sie neu und versuch es noch einmal in einem leeren Kalender.</li></ul>' }
+      ],
+      faq: [
+        { q: 'Kann ich in einen bestehenden Kalender importieren?', a: 'Ja, Thunderbird fragt beim Import nach dem Kalender. Rückgängig machen ist leichter, wenn du einen neuen anlegst.' },
+        { q: 'Habt ihr das getestet?', a: 'Die Menünamen haben wir am 30. Dezember 2026 im offenen Quellcode von Thunderbird nachgelesen. Mit einer echten Thunderbird-Datei haben wir noch nicht getestet.' }
+      ],
+      cta: 'ICS-Datei prüfen oder aufteilen'
+    },
+    en: {
+      title: 'Thunderbird Calendar: Import and Export ICS Files',
+      description: 'Import an ICS file into the Thunderbird calendar, or export your calendar as ICS, for example to move to Google Calendar. Short and simple.',
+      h1: 'Import and export ICS files in Thunderbird',
+      crumb: 'Thunderbird',
+      teaser: 'Import, export, move to Google',
+      answer: '<strong>Both are in Thunderbird’s “Events and Tasks” menu: “Import…” brings in an ICS file, “Export…” saves a calendar as a file.</strong> If you don’t see a menu bar, press the Alt key on Windows and Linux.',
+      stepsTitle: 'Import an ICS file',
+      steps: [
+        { name: 'Open the menu', text: 'Choose “Events and Tasks” → “Import…”.' },
+        { name: 'Select the file', text: 'Open the ICS file from your computer.' },
+        { name: 'Choose a calendar', text: 'Thunderbird asks which calendar the items should go to. Create a separate one first, then you can delete it again if needed.' }
+      ],
+      sections: [
+        { h2: 'Move a Thunderbird calendar to Google', html: '<ol><li>In Thunderbird, choose “Events and Tasks” → “Export…” and save the calendar as an ICS file.</li><li>Check the file in the {tool|ICS Editor}. If it is larger than 1 MB, {tooLarge|it splits the file}.</li><li>On a computer, {ics|import it into Google Calendar}.</li></ol>' },
+        { h2: 'Show your Google Calendar in Thunderbird', html: '<p>A subscription beats a file here, because changes keep coming in. In Google, copy your calendar’s secret address ({subscribe|here’s where it is}). In Thunderbird, choose “Add Calendar…”, then a calendar on the network, and paste the address. You can view the events there but not change them.</p>' },
+        { h2: 'If the import fails', html: '<ul><li><strong>Thunderbird finds nothing to import:</strong> the file is empty or has no events. {open|Open it} in the ICS Editor and have a look.</li><li><strong>Some items are missing:</strong> Thunderbird tells you how many items failed to import. Open the file in the ICS Editor, save it again and retry in an empty calendar.</li></ul>' }
+      ],
+      faq: [
+        { q: 'Can I import into an existing calendar?', a: 'Yes, Thunderbird asks for the calendar when importing. Undoing it is easier if you create a new one.' },
+        { q: 'Have you tested this?', a: 'We checked the menu names in Thunderbird’s open source code on 30 December 2026. We haven’t tested with a real Thunderbird file yet.' }
+      ],
+      cta: 'Check or split your ICS file'
     }
   },
 
