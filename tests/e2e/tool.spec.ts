@@ -428,3 +428,17 @@ test('Ratgeber: ICS-Datei im Formular erstellen und herunterladen', async ({ pag
   expect(text).toContain('SUMMARY:Probe\r\n');
   expect(text).toContain('DTSTART;VALUE=DATE:20270301\r\nDTEND;VALUE=DATE:20270302\r\n');
 });
+
+test('Ratgeber: ICS-Datei wird zur Excel-Datei, ohne Anfrage nach außen', async ({ page }) => {
+  await page.goto('ics-in-excel-umwandeln/');
+  const requests: Request[] = [];
+  page.on('request', (r) => requests.push(r));
+  const input = page.locator('[data-excel] input');
+  const [dl] = await Promise.all([page.waitForEvent('download'), input.setInputFiles({ name: 'praxis.ics', mimeType: 'text/calendar', buffer: Buffer.from(samplePracticeIcs({ perYear: 50 })) })]);
+  expect(dl.suggestedFilename()).toBe('termine.xlsx');
+  await expect(page.locator('[data-excel] [role=status]')).toContainText(/Fertig: termine\.xlsx, Anzahl Termine: [\d.]+/);
+  await input.setInputFiles({ name: 'falsch.ics', mimeType: 'text/calendar', buffer: Buffer.from('kein Kalender') });
+  await expect(page.locator('[data-excel] [role=status]')).toContainText('keine Termine');
+  const origin = new URL(test.info().project.use.baseURL ?? '').origin + '/';
+  expect(requests.map((r) => r.url()).filter((u) => u.startsWith('http') && !u.startsWith(origin))).toEqual([]);
+});

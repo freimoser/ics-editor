@@ -340,7 +340,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'overview', de: 'Was im Google-Export steckt: Die Datei-Info zeigt jeden Kalender aus dem ZIP mit Terminen, Zeitraum und Größe.', en: 'What’s inside the Google export: file info shows every calendar from the ZIP with events, date range and size.' }, { name: 'csv', de: 'Für Excel: Beim Export „CSV für Excel“ wählen. Spaltennamen und Trennzeichen entsprechen dem Format aus Googles Hilfe.', en: 'For Excel: choose “CSV for Excel” on export. Column names and separator match the format in Google’s help.' }],
     tested: { de: '<p>Automatischer Test: Ein erfundener Google-Export als ZIP mit mehreren Kalenderdateien wird vollständig gelesen, jeder Kalender mit seinem Namen. Ein Browser-Test spielt dasselbe mit zwei Kalendern in der Oberfläche durch. Die Google-CSV wird gegen das Format aus Googles Hilfe geprüft: englische Spaltennamen, Komma als Trennzeichen.</p>', en: '<p>Automated test: an invented Google export as a ZIP with several calendar files is read completely, each calendar with its name. A browser test runs the same with two calendars in the interface. The Google CSV is checked against the format in Google’s help: English column names, commas as separators.</p>', files: ['tests/unit/ics.test.ts', 'tests/unit/table.test.ts', 'tests/e2e/tool.spec.ts'] },
     sources: ['gexport', 'import', 'excelCsv'],
-    related: ['toOutlook', 'open', 'split', 'importParts', 'move'],
+    related: ['toExcel', 'toOutlook', 'open', 'split', 'importParts', 'move'],
     de: {
       title: 'Google Kalender exportieren: als ICS, CSV oder für Excel',
       description: 'Google Kalender exportieren: alle Kalender als ZIP oder einen einzeln als ICS. Und so wird daraus ohne Upload eine CSV-Datei für Excel.',
@@ -408,7 +408,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'start', de: 'Datei auf das Feld ziehen oder „Datei auswählen“. Die Datei wird im Browser gelesen und nicht hochgeladen.', en: 'Drop the file onto the box or click “Choose file”. The file is read in your browser and not uploaded.' }, { name: 'editor', de: 'Die geöffnete Datei: links die Kalender, in der Mitte die Termine im Monat, rechts ein Termin mit allen Angaben (Beispieldaten).', en: 'The opened file: calendars on the left, the events in the month in the middle, one event with all its details on the right (example data).' }, { name: 'mobile', de: 'Am Handy: Die Termine erscheinen als Liste mit Uhrzeit und Titel. Du siehst sie an, ohne sie in einen Kalender zu übernehmen (Beispieldaten).', en: 'On a phone: the events appear as a list with time and title, without being added to a calendar (example data).' }],
     tested: { de: '<p>Browser-Tests prüfen bei jeder Änderung: Beim Öffnen und Verarbeiten einer Datei entsteht keine einzige Netzwerkanfrage; am Handy mit 360 Pixel Breite lassen sich Tage antippen und Termine öffnen, ohne seitliches Scrollen; nach dem ersten Besuch funktioniert das Werkzeug auch offline.</p>', en: '<p>Browser tests check on every change: opening and processing a file causes not a single network request; on a phone 360 pixels wide you can tap days and open events without sideways scrolling; after the first visit the tool also works offline.</p>', files: ['tests/e2e/tool.spec.ts'] },
     sources: ['rfc5545', 'windowsMail', 'outlookImport', 'apple', 'import'],
-    related: ['toOutlook', 'create', 'ics', 'gexport', 'apple', 'convert'],
+    related: ['toExcel', 'toOutlook', 'create', 'ics', 'gexport', 'apple', 'convert'],
     de: {
       title: 'ICS-Datei öffnen: Windows, Mac, Handy, auch ohne Outlook',
       description: 'ICS-Datei öffnen: unter Windows per Doppelklick in Outlook, am Mac in Apple Kalender oder ohne Programm im Browser, ohne Upload und auch am Handy.',
@@ -775,7 +775,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'birthdays', de: 'Aus einer Geburtstagsliste werden jährliche, ganztägige Termine. Die Liste zeigt sie mit Wiederholungs-Symbol (Beispieldaten).', en: 'A birthday list becomes yearly all-day events, shown with a repeat icon in the list (example data).' }, { name: 'privacy', de: 'Spalten mit Telefonnummern oder Geburtsdaten lassen sich vor dem Export weglassen oder kürzen.', en: 'Before anything reaches Google: columns with phone numbers or dates of birth can be left out or shortened.' }],
     tested: { de: '<p>Automatischer Test: Eine Excel-Datei mit echten Excel-Datumswerten (etwa 01.01.2025, 19:00 Uhr) wird mit Datum und Uhrzeit richtig gelesen. Aus der Geburtstagsvorlage mit sechs erfundenen Personen werden sechs jährliche, ganztägige Termine; wer am 29. Februar Geburtstag hat, erscheint 2026 und 2027 am 28. Februar und 2028 am 29. Februar.</p>', en: '<p>Automated test: an Excel file with real Excel date values (e.g. 01.01.2025, 7 pm) is read with the correct date and time. The birthday template with six invented people becomes six yearly all-day events; someone born on 29 February appears on 28 February in 2026 and 2027 and on 29 February in 2028.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'problems'],
-    related: ['csvTemplate', 'convert', 'importFails', 'ics', 'undo'],
+    related: ['toExcel', 'csvTemplate', 'convert', 'importFails', 'ics', 'undo'],
     de: {
       title: 'Excel-Geburtstagsliste in Google Kalender importieren',
       description: 'Geburtstage aus Excel als jährliche Termine in Google Kalender: Das Werkzeug wandelt die Liste im Browser in eine ICS-Datei um, ohne Upload.',
@@ -978,7 +978,7 @@ export const GUIDES: Record<string, GuideDef> = {
     figures: [{ name: 'check', de: 'Erst prüfen: Ungültige Daten, fehlende Titel oder vertauschte Uhrzeiten zeigt das Werkzeug mit Zeilennummer und Vorschlag.', en: 'Check first: invalid dates, missing titles or swapped times are shown with row number and a suggestion.' }, { name: 'privacy', de: 'Vor dem Umwandeln lassen sich Spalten mit Namen, Telefonnummern oder Geburtsdaten weglassen oder kürzen; darunter ordnest du jede Spalte einem Google-Feld zu.', en: 'Before converting, columns with names, phone numbers or dates of birth can be left out or shortened; below that you map each column to a Google field.' }, { name: 'csv', de: 'Dann als ICS (mit Serien und Zeitzone) oder als Google-CSV speichern.', en: 'Then save as ICS (with recurrence and time zone) or as Google CSV.' }],
     tested: { de: '<p>Automatischer Test mit einer erfundenen Terminliste: 300 Zeilen, Semikolon als Trennzeichen, Windows-Zeichensatz, deutsche Spaltennamen. Das Werkzeug erkennt Zeichensatz, Trennzeichen und Spalten, macht daraus 300 Termine, kürzt Patientennamen auf Initialen und lässt Telefonnummern weg. Jede erzeugte ICS-Datei wird mit einem unabhängigen iCalendar-Leser (ical.js) gegengelesen. Bei mehrdeutigen Daten wie 03/04/2025 fragt das Werkzeug nach.</p>', en: '<p>Automated test with an invented event list: 300 rows, semicolon separator, Windows encoding, German column names. The tool detects encoding, separator and columns, turns them into 300 events, shortens patient names to initials and drops phone numbers. Every ICS file produced is read back with an independent iCalendar reader (ical.js). Ambiguous dates such as 03/04/2025 aren’t guessed; the tool asks.</p>', files: ['tests/unit/table.test.ts'] },
     sources: ['import', 'rfc5545'],
-    related: ['create', 'csvTemplate', 'excel', 'ics', 'importFails', 'tooLarge'],
+    related: ['toExcel', 'create', 'csvTemplate', 'excel', 'ics', 'importFails', 'tooLarge'],
     de: {
       title: 'CSV in ICS umwandeln: kostenlos und ohne Upload',
       description: 'CSV oder Excel in eine ICS-Kalenderdatei umwandeln, mit Zeitzone, Serien und Geburtstagen. Läuft im Browser, deine Daten bleiben auf deinem Gerät.',
@@ -1281,6 +1281,62 @@ export const GUIDES: Record<string, GuideDef> = {
         { q: 'Why can’t I find the secret address?', a: 'For work or school accounts, the administrator may not allow sharing, according to Google.' }
       ],
       cta: 'Got an ICS file? Look inside'
+    }
+  },
+
+  // ------------------------------------------------------------------ ICS in Excel
+  toExcel: {
+    type: 'howto',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    checked: '2026-12-30',
+    figures: [],
+    tested: { de: '<p>Automatische Tests wandeln erfundene Kalender um und lesen die Excel-Datei wieder ein: Datum, Ortszeit, mehrtägige Termine und Wiederholungen stimmen. Ein Browser-Test prüft, dass dabei nichts ins Internet geht.</p>', en: '<p>Automated tests convert invented calendars and read the Excel file back in: dates, local times, multi-day events and repeats are correct. A browser test checks that nothing is sent to the internet.</p>', files: ['tests/unit/ics-to-xlsx.test.ts', 'tests/e2e/tool.spec.ts'] },
+    sources: ['rfc5545', 'gexport'],
+    related: ['gexport', 'excel', 'convert', 'open'],
+    de: {
+      title: 'ICS in Excel umwandeln: kostenlos, ohne Upload',
+      description: 'ICS-Datei in Excel umwandeln: Datei auswählen, fertige Excel-Tabelle herunterladen. Kostenlos, ohne Anmeldung und ohne Upload.',
+      h1: 'ICS-Datei in Excel umwandeln',
+      crumb: 'ICS in Excel',
+      teaser: 'Datei rein, Excel-Tabelle raus',
+      answer: '<strong>Wähle deine ICS-Datei aus, und du bekommst sofort eine Excel-Tabelle mit allen Terminen.</strong> Jeder Termin steht in einer Zeile, sortiert nach Datum. Der ZIP-Export aus Google Kalender geht auch.',
+      stepsTitle: 'So geht es',
+      steps: [
+        { name: 'Datei auswählen', text: 'ICS-Datei, mehrere ICS-Dateien oder das ZIP aus Google Kalender.' },
+        { name: 'Excel-Datei öffnen', text: 'Der Browser lädt termine.xlsx herunter. Sie öffnet sich in Excel, Google Sheets, Numbers und LibreOffice.' }
+      ],
+      sections: [
+        { h2: 'Das steht in der Tabelle', html: '<div class="table-wrap"><table><thead><tr><th>Spalte</th><th>Inhalt</th></tr></thead><tbody><tr><td>Titel, Ort, Beschreibung</td><td>wie im Kalender</td></tr><tr><td>Beginn, Ende</td><td>als echtes Excel-Datum, zum Sortieren und Filtern</td></tr><tr><td>Uhrzeit, Uhrzeit Ende</td><td>Ortszeit des Kalenders, leer bei ganztägigen Terminen</td></tr><tr><td>Kalender</td><td>Name des Kalenders, wenn die Datei mehrere enthält</td></tr><tr><td>Wiederholung</td><td>zum Beispiel „jährlich“</td></tr></tbody></table></div><p>Eine Serie steht in einer Zeile mit ihrem ersten Termin, nicht einmal pro Wiederholung.</p>' },
+        { h2: 'Nur bestimmte Termine nach Excel', html: '<p>Sortiere oder filtere die Tabelle in Excel. Willst du vorher Kalender oder Jahre auswählen, öffne die Datei im {tool|ICS Editor} und speichere erst die Auswahl. Den umgekehrten Weg zeigt {excel|Excel in den Kalender}.</p>' }
+      ],
+      faq: [
+        { q: 'Wie bekomme ich meinen Google Kalender in Excel?', a: 'Exportiere ihn am Computer: Einstellungen, dann „Importieren & Exportieren“, dann „Exportieren“. Das ZIP wählst du hier aus, ohne es zu entpacken.' },
+        { q: 'Kann Excel ICS-Dateien direkt öffnen?', a: 'Du siehst dann nur den Rohtext mit Zeilen wie DTSTART und SUMMARY. Eine Tabelle entsteht erst durch das Umwandeln.' }
+      ],
+      cta: 'ICS in Excel umwandeln'
+    },
+    en: {
+      title: 'ICS to Excel Converter: Free, Online, No Upload',
+      description: 'Convert an ICS file to Excel: choose the file and download a finished spreadsheet. Free, no sign-up, and your file is never uploaded.',
+      h1: 'ICS to Excel converter',
+      crumb: 'ICS to Excel',
+      teaser: 'Calendar file in, spreadsheet out',
+      answer: '<strong>Choose your ICS file and you get an Excel spreadsheet with all events right away.</strong> Each event is one row, sorted by date. The ZIP export from Google Calendar works too.',
+      stepsTitle: 'How it works',
+      steps: [
+        { name: 'Choose the file', text: 'An ICS file, several ICS files or the ZIP from Google Calendar.' },
+        { name: 'Open the spreadsheet', text: 'Your browser downloads events.xlsx. It opens in Excel, Google Sheets, Numbers and LibreOffice.' }
+      ],
+      sections: [
+        { h2: 'What’s in the spreadsheet', html: '<div class="table-wrap"><table><thead><tr><th>Column</th><th>Content</th></tr></thead><tbody><tr><td>Title, location, description</td><td>as in the calendar</td></tr><tr><td>Start, end</td><td>as real Excel dates, so you can sort and filter</td></tr><tr><td>Start time, end time</td><td>local time of the calendar, empty for all-day events</td></tr><tr><td>Calendar</td><td>the calendar’s name if the file contains several</td></tr><tr><td>Repeats</td><td>for example “yearly”</td></tr></tbody></table></div><p>A series is one row with its first event, not one row per repeat.</p>' },
+        { h2: 'Only some events to Excel', html: '<p>Sort or filter the spreadsheet in Excel. To pick calendars or years first, open the file in the {tool|ICS Editor} and save your selection. For the other direction, see {excel|Excel to calendar}.</p>' }
+      ],
+      faq: [
+        { q: 'How do I get my Google Calendar into Excel?', a: 'Export it on a computer: Settings, then “Import & export”, then “Export”. Choose the ZIP here, you don’t need to unzip it.' },
+        { q: 'Can Excel open ICS files directly?', a: 'You would only see the raw text with lines like DTSTART and SUMMARY. It becomes a table once it’s converted.' }
+      ],
+      cta: 'Convert ICS to Excel'
     }
   },
 

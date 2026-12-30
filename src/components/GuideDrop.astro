@@ -20,7 +20,7 @@ const target = path('home', lang) + '#datei';
 
 <script>
   import { putHandoff } from '../lib/handoff';
-  for (const box of document.querySelectorAll<HTMLElement>('.guide-drop')) {
+  for (const box of document.querySelectorAll<HTMLElement>('.guide-drop[data-target]')) {
     const go = async (list: FileList | null | undefined) => {
       const files = list ? [...list] : [];
       if (!files.length) return;

@@ -24,6 +24,7 @@ export const ROUTES = {
   create: { de: 'ics-datei-erstellen/', en: 'en/create-ics-file/' },
   toOutlook: { de: 'ics-datei-in-outlook-importieren/', en: 'en/import-ics-file-to-outlook/' },
   subscribe: { de: 'google-kalender-abonnieren/', en: 'en/subscribe-to-google-calendar/' },
+  toExcel: { de: 'ics-in-excel-umwandeln/', en: 'en/ics-to-excel-converter/' },
   undo: { de: 'google-kalender-import-rueckgaengig/', en: 'en/undo-google-calendar-import/' },
   guides: { de: 'ratgeber/', en: 'en/guides/' },
   glossary: { de: 'ics-glossar/', en: 'en/ics-glossary/' },
@@ -35,9 +36,9 @@ export const ROUTES = {
 
 export type PageKey = keyof typeof ROUTES;
 
-export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate', 'create', 'toOutlook', 'subscribe'];
-/** meistgesuchte Ratgeber: Startseite (alle acht) und Fußzeile (die ersten sechs); der Rest steht in der Übersicht */
-export const TOP: PageKey[] = ['tooLarge', 'ics', 'create', 'open', 'csvTemplate', 'toOutlook', 'outlook', 'subscribe'];
+export const GUIDES: PageKey[] = ['tooLarge', 'importParts', 'importFails', 'split', 'limits', 'ics', 'excel', 'convert', 'undo', 'dupes', 'outlook', 'apple', 'gexport', 'open', 'move', 'csvTemplate', 'create', 'toOutlook', 'subscribe', 'toExcel'];
+/** meistgesuchte Ratgeber: Startseite (alle) und Fußzeile (die ersten sechs); der Rest steht in der Übersicht */
+export const TOP: PageKey[] = ['tooLarge', 'ics', 'create', 'open', 'csvTemplate', 'toOutlook', 'outlook', 'subscribe', 'toExcel'];
 export const LEGAL: PageKey[] = ['imprint', 'privacy', 'terms'];
 /** indexierbare Infoseiten außerhalb der Ratgeber */
 export const INFO: PageKey[] = ['guides', 'glossary', 'about'];
