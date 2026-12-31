@@ -18,8 +18,15 @@ export const SRC = {
   excelCsv: { url: 'https://support.microsoft.com/de-de/excel/import-data-from-a-csv-html-or-text-file', de: 'Microsoft Support: Daten aus einer CSV-, HTML- oder Textdatei importieren', en: 'Microsoft Support: Import data from a CSV, HTML or text file' },
   outlookPublish: { url: 'https://support.microsoft.com/en-us/outlook/share-your-calendar-in-outlook-on-the-web', de: 'Microsoft Support: Kalender in Outlook im Web freigeben und veröffentlichen', en: 'Microsoft Support: Share your calendar in Outlook on the web' },
   outlookImport: { url: 'https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web', de: 'Microsoft Support: Kalender in Outlook.com importieren oder abonnieren', en: 'Microsoft Support: Import or subscribe to a calendar in Outlook.com or Outlook on the web' },
+  outlookNew: { url: 'https://support.microsoft.com/en-us/outlook/sharing/share-an-outlook-calendar-as-view-only-with-others', de: 'Microsoft Support: ICS-Datei im neuen Outlook importieren', en: 'Microsoft Support: Import events from an .ics file in new Outlook' },
+  outlookClassic: { url: 'https://support.microsoft.com/en-us/outlook/calendar/see-your-google-calendar-in-outlook', de: 'Microsoft Support: Kalenderdatei im klassischen Outlook importieren', en: 'Microsoft Support: Import a calendar file in classic Outlook' },
+  outlookMac: { url: 'https://support.microsoft.com/en-us/outlook/import-ical-items-into-outlook-for-mac', de: 'Microsoft Support: iCal-Elemente in Outlook für Mac importieren', en: 'Microsoft Support: Import iCal items into Outlook for Mac' },
+  thunderbird: { url: 'https://github.com/thunderbird/thunderbird-desktop/blob/main/calendar/locales/en-US/chrome/calendar/menuOverlay.dtd', de: 'Thunderbird: Menütexte des Kalenders im offenen Quellcode (Englisch)', en: 'Thunderbird: calendar menu texts in the open source code' },
   windowsMail: { url: 'https://support.microsoft.com/en-us/outlook/outlook-for-windows-the-future-of-mail-calendar-and-people-on-windows-11', de: 'Microsoft Support: Outlook für Windows ersetzt Mail und Kalender', en: 'Microsoft Support: Outlook for Windows – the future of Mail, Calendar and People' },
   subscribe: { url: 'https://support.google.com/calendar/answer/37100', de: 'Google Kalender-Hilfe: Kalender anderer abonnieren', en: 'Google Calendar Help: Subscribe to someone else’s calendar' },
+  icalAddress: { url: 'https://support.google.com/calendar/answer/37648', de: 'Google Kalender-Hilfe: Kalender mit einem anderen Programm synchronisieren', en: 'Google Calendar Help: Sync your calendar with another computer application' },
+  iphoneMail: { url: 'https://support.apple.com/guide/iphone/set-up-mail-contacts-and-calendar-accounts-ipha0d932e96/ios', de: 'Apple Support: Mail-, Kontakt- und Kalenderaccounts auf dem iPhone', en: 'Apple Support: Set up mail, contacts, and calendar accounts on iPhone' },
+  iphoneSub: { url: 'https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios', de: 'Apple Support: Mehrere Kalender auf dem iPhone einrichten', en: 'Apple Support: Set up multiple calendars on iPhone' },
   icloudShare: { url: 'https://support.apple.com/guide/icloud/share-a-calendar-mm6b1a9479/icloud', de: 'Apple Support: Kalender auf iCloud.com teilen', en: 'Apple Support: Share a calendar on iCloud.com' },
   rfc5545: { url: 'https://www.rfc-editor.org/rfc/rfc5545', de: 'RFC 5545: iCalendar-Format', en: 'RFC 5545: Internet Calendaring and Scheduling (iCalendar)' }
 } as const;
@@ -38,4 +45,4 @@ export function day(iso: string, lang: 'de' | 'en'): string {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 /** Letzte inhaltliche Änderung von Startseite und Über-Seite */
-export const PAGE_UPDATED = { home: '2026-11-05', about: '2026-11-25', guides: '2026-11-25', glossary: '2026-10-26' };
+export const PAGE_UPDATED = { home: '2026-12-30', about: '2026-12-30', guides: '2026-12-31', glossary: '2026-10-26' };

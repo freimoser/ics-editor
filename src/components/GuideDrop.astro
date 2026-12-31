@@ -10,7 +10,7 @@ const target = path('home', lang) + '#datei';
 <div class="cta guide-drop" data-target={target} data-fallback={path('home', lang) + '#werkzeug'}>
   <div class="cta-text">
     <div class="cta-title">{title}</div>
-    <div>{de ? 'Datei hierher ziehen oder auswählen – sie öffnet sich direkt im ICS Editor. Läuft in deinem Browser, nichts wird hochgeladen.' : 'Drop your file here or choose it – it opens straight in the ICS Editor. Runs in your browser, nothing is uploaded.'}</div>
+    <div>{de ? 'Datei hierher ziehen oder auswählen. Nichts wird hochgeladen.' : 'Drop your file here or choose it. Nothing is uploaded.'}</div>
   </div>
   <label class="btn btn-primary btn-xl">
     {de ? 'Datei auswählen' : 'Choose file'}
@@ -20,7 +20,7 @@ const target = path('home', lang) + '#datei';
 
 <script>
   import { putHandoff } from '../lib/handoff';
-  for (const box of document.querySelectorAll<HTMLElement>('.guide-drop')) {
+  for (const box of document.querySelectorAll<HTMLElement>('.guide-drop[data-target]')) {
     const go = async (list: FileList | null | undefined) => {
       const files = list ? [...list] : [];
       if (!files.length) return;

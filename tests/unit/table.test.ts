@@ -208,3 +208,14 @@ describe('Excel mit Datumswerten und Geburtstagsmodus', () => {
     expect(dates).toEqual(['2026-02-28', '2027-02-28', '2028-02-29']);
   });
 });
+
+describe('CSV-Vorlage zum Herunterladen', () => {
+  it('hat Googles Spalten und lässt sich mit dem Beispiel wieder einlesen', async () => {
+    const { templateCsv } = await import('../../src/lib/google-csv');
+    const csv = templateCsv();
+    checkGoogleCsv(csv);
+    expect(csv.split('\r\n')[0]).toBe('Subject,Start Date,Start Time,End Date,End Time,All Day Event,Description,Location,Private');
+    const { calendar } = tableToCalendar(parseCsvText(csv, 'vorlage.csv', 'utf-8'), OPTS);
+    expect(calendar.events.map((e) => [e.summary, e.start!.raw, e.location])).toEqual([['Final exam', '20200530T100000', 'Columbia, Schermerhorn 614']]);
+  });
+});

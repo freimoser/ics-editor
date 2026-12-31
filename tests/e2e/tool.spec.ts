@@ -416,3 +416,40 @@ test('Ratgeber: Datei in der Ablagefläche wählen öffnet sie im Werkzeug, ohne
   const left = await page.evaluate(() => new Promise<number>((res) => { const r = indexedDB.open('ics-editor-handoff', 1); r.onsuccess = () => { const c = r.result.transaction('files').objectStore('files').count(); c.onsuccess = () => res(c.result); }; }));
   expect(left).toBe(0);
 });
+
+test('Ratgeber: ICS-Datei im Formular erstellen und herunterladen', async ({ page }) => {
+  await page.goto('ics-datei-erstellen/');
+  await page.getByLabel('Titel').fill('Probe');
+  await page.getByLabel('Datum').fill('2027-03-01');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'ICS-Datei herunterladen' }).click()]);
+  expect(dl.suggestedFilename()).toBe('termin.ics');
+  const fs = await import('node:fs');
+  const text = fs.readFileSync(await dl.path(), 'utf8');
+  expect(text).toContain('SUMMARY:Probe\r\n');
+  expect(text).toContain('DTSTART;VALUE=DATE:20270301\r\nDTEND;VALUE=DATE:20270302\r\n');
+});
+
+test('Ratgeber: ICS-Datei wird zur Excel-Datei, ohne Anfrage nach außen', async ({ page }) => {
+  await page.goto('ics-in-excel-umwandeln/');
+  const requests: Request[] = [];
+  page.on('request', (r) => requests.push(r));
+  const input = page.locator('[data-convert] input');
+  const [dl] = await Promise.all([page.waitForEvent('download'), input.setInputFiles({ name: 'praxis.ics', mimeType: 'text/calendar', buffer: Buffer.from(samplePracticeIcs({ perYear: 50 })) })]);
+  expect(dl.suggestedFilename()).toBe('termine.xlsx');
+  await expect(page.locator('[data-convert] [role=status]')).toContainText(/Fertig: termine\.xlsx, Anzahl Termine: [\d.]+/);
+  await input.setInputFiles({ name: 'falsch.ics', mimeType: 'text/calendar', buffer: Buffer.from('kein Kalender') });
+  await expect(page.locator('[data-convert] [role=status]')).toContainText('keine Termine');
+  const origin = new URL(test.info().project.use.baseURL ?? '').origin + '/';
+  expect(requests.map((r) => r.url()).filter((u) => u.startsWith('http') && !u.startsWith(origin))).toEqual([]);
+});
+
+test('Ratgeber: zwei ICS-Dateien werden eine', async ({ page }) => {
+  await page.goto('ics-dateien-zusammenfuegen/');
+  const f = (name: string, perYear: number) => ({ name, mimeType: 'text/calendar', buffer: Buffer.from(samplePracticeIcs({ perYear }).replace(/^UID:/gm, 'UID:' + name)) });
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-convert] input').setInputFiles([f('a.ics', 10), f('b.ics', 20)])]);
+  expect(dl.suggestedFilename()).toBe('kalender-zusammen.ics');
+  const fs = await import('node:fs');
+  const text = fs.readFileSync(await dl.path(), 'utf8');
+  expect(text.match(/BEGIN:VCALENDAR/g)!.length).toBe(1);
+  expect(text).toContain('UID:a.ics'); expect(text).toContain('UID:b.ics');
+});
