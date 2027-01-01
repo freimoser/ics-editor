@@ -1,0 +1,30 @@
+---
+// Cloudflare Web Analytics: ein Aufruf je Seite, ohne Cookies. Kein Laden außerhalb der echten Domain und nicht nach Widerspruch.
+// „spa: false“: Es zählt nur der Seitenaufruf, nicht das, was im Werkzeug passiert.
+import { CF_TOKEN, CF_SCRIPT, CF_HOST, NOCOUNT_KEY } from '../config/analytics.mjs';
+---
+{CF_TOKEN && <div id="count" hidden data-token={CF_TOKEN} data-src={CF_SCRIPT} data-host={CF_HOST} data-key={NOCOUNT_KEY}></div>}
+
+<script>
+  const el = document.getElementById('count');
+  if (el) {
+    const { token, src, host, key } = el.dataset as { token: string; src: string; host: string; key: string };
+    const off = () => { try { return localStorage.getItem(key) === '1'; } catch { return false; } };
+    if (location.hostname === host && !off()) {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = src;
+      s.dataset.cfBeacon = JSON.stringify({ token, spa: false });
+      document.head.appendChild(s);
+    }
+    // Widerspruch: Schalter in der Datenschutzerklärung
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-nocount]')) {
+      const show = () => { b.textContent = (off() ? b.dataset.on : b.dataset.off) ?? ''; };
+      show();
+      b.addEventListener('click', () => {
+        try { if (off()) localStorage.removeItem(key); else localStorage.setItem(key, '1'); } catch { /* Speicher gesperrt */ }
+        show();
+      });
+    }
+  }
+</script>

@@ -13,6 +13,7 @@ import { GUIDES as CONTENT } from '../content/guides';
 import { LEGAL } from '../config/legal';
 import { GA4_ID } from '../config/analytics.mjs';
 import Consent from '../components/Consent.astro';
+import Count from '../components/Count.astro';
 import { PERSON, WEBSITE } from '../config/schema';
 
 interface Props {
@@ -125,6 +126,7 @@ const site = [PERSON, WEBSITE(lang)];
       </div>
     </footer>
     <Consent lang={lang} />
+    <Count />
     <script>
       // Offline-Betrieb: nach dem ersten Besuch läuft das Werkzeug auch ohne Internet.
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

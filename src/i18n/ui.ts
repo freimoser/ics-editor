@@ -200,7 +200,7 @@ const de = {
   'nav.about': 'Über',
   'nav.lang': 'Sprache',
   'nav.main': 'Hauptnavigation',
-  'footer.claim': 'Kein Upload · Messung nur mit Einwilligung',
+  'footer.claim': 'Kein Upload · Cookies nur mit Einwilligung',
   'footer.legal': 'Rechtliches',
   'footer.source': 'Quellcode auf GitHub',
 
@@ -807,7 +807,7 @@ const en: Dict = {
   'nav.about': 'About',
   'nav.lang': 'Language',
   'nav.main': 'Main navigation',
-  'footer.claim': 'No uploads · Analytics only with consent',
+  'footer.claim': 'No uploads · Cookies only with consent',
   'footer.legal': 'Legal',
   'footer.source': 'Source code on GitHub',
 
