@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://freimoser.github.io';
 const BASE = '/ics-editor/';
-import { GA4_ID, GA_HOSTS } from '../src/config/analytics.mjs';
+import { GA4_ID, GA_HOSTS, CF_TOKEN, CF_CONNECT } from '../src/config/analytics.mjs';
 const VERIFY = '<meta name="google-site-verification" content="6pYvtFCnU7UFcQFajtMSkQ7tYMy3Z_Bt7teKiT5yKNg">';
 const errors = [];
 const warn = [];
@@ -83,9 +83,11 @@ for (const [route, h] of html) {
   if (!/<html lang="(de|en)"/.test(h)) fail(route, 'lang-Attribut fehlt');
   const csp = get(h, /http-equiv="content-security-policy" content="([^"]*)"/) || '';
   const connect = (/connect-src ([^;]*)/.exec(csp) || [])[1]?.trim() || '';
-  const allowed = (s) => /^https:\/\/freimoser\.github\.io\/robots\.txt$|^http:\/\/localhost:\d+\/robots\.txt$/.test(s) || (GA4_ID && GA_HOSTS.connect.includes(s));
+  const allowed = (s) => /^https:\/\/freimoser\.github\.io\/robots\.txt$|^http:\/\/localhost:\d+\/robots\.txt$/.test(s) || (GA4_ID && GA_HOSTS.connect.includes(s)) || (CF_TOKEN && s === CF_CONNECT);
   if (!connect.split(/\s+/).every(allowed)) fail(route, `CSP connect-src erlaubt mehr als robots.txt${GA4_ID ? ' und Google Analytics' : ''}: ${connect}`);
   if (!GA4_ID && /google-analytics|googletagmanager/.test(csp)) fail(route, 'CSP erlaubt Google Analytics, obwohl keine Mess-ID gesetzt ist');
+  if (!!CF_TOKEN !== csp.includes('cloudflareinsights')) fail(route, 'Cloudflare-Zählung: Token und CSP passen nicht zusammen');
+  if (!!CF_TOKEN !== h.includes('id="count"')) fail(route, 'Cloudflare-Zählung: Token und Einbindung passen nicht zusammen');
   if (/\sstyle="/.test(h)) fail(route, 'Inline-style-Attribut (wird von der CSP blockiert)');
   if (/<(script|link)[^>]+(src|href)="https?:\/\/(?!freimoser\.github\.io)[^"]*"[^>]*>/.test(h.replace(/<link rel="(canonical|alternate)"[^>]*>/g, '')) && /<script[^>]+src="https?:/.test(h)) fail(route, 'externes Skript');
   // Google: keine Schriften; Analytics nie fest eingebunden, sondern nur über das Banner nach Einwilligung nachgeladen

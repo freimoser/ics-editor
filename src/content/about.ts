@@ -32,6 +32,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 </ul>
 <h2>Zuletzt geändert</h2>
 <ul>
+<li><strong>1. Januar 2027:</strong> Seitenaufrufe werden ohne Cookies gezählt (Cloudflare Web Analytics). In der <a href="../datenschutz/">Datenschutzerklärung</a> lässt sich das abschalten.</li>
 <li><strong>30. Dezember 2026:</strong> neue Seiten zum direkten Loslegen: {create|ICS-Datei erstellen}, {toExcel|ICS in Excel umwandeln} und {csvTemplate|CSV-Vorlage}. Neue Ratgeber zu {toOutlook|Outlook}, {subscribe|Abonnieren}, {phone|iPhone und Android} und {thunderbird|Thunderbird}. Alle Ratgeber sind übersichtlicher.</li>
 <li><strong>25. November 2026:</strong> neue und überarbeitete Bilder mit Beschreibung; jeder Ratgeber zeigt jetzt, wie wir ihn geprüft haben, mit Link zu den Tests. {outlook|Outlook} und {apple|Apple Kalender} erklären jetzt auch das dauerhafte Abo per Link statt eines einmaligen Imports; {dupes|doppelte Termine} beginnt mit der Ursachensuche; {open|ICS-Datei öffnen} hat einen Abschnitt zu Windows. Microsoft- und Apple-Quellen dafür neu geprüft.</li>
 <li><strong>5. November 2026:</strong> neue Ratgeber {gexport|Google Kalender exportieren} (auch als Excel/CSV), {open|ICS-Datei öffnen} und {move|mehrere Termine verschieben}. Die Themen sind danach ausgewählt, wonach Menschen tatsächlich suchen.</li>
@@ -41,7 +42,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 <li><strong>8. Oktober 2026:</strong> Start des ICS Editors mit den ersten Ratgebern.</li>
 </ul>
 <h2>Deine Daten</h2>
-<p>Deine Dateien verlassen dein Gerät nicht. Es gibt keinen Server, der Dateien annimmt. Gemessen wird nur mit deiner Einwilligung (Google Analytics); deine Dateien werden auch dann nie übertragen. Details stehen in der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
+<p>Deine Dateien verlassen dein Gerät nicht. Es gibt keinen Server, der Dateien annimmt. Seitenaufrufe werden ohne Cookies gezählt (Cloudflare Web Analytics), Google Analytics läuft nur mit deiner Einwilligung. Deine Dateien werden dabei nie übertragen. Details stehen in der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
 <h2>Kontakt</h2>
 <p>Fehler gefunden oder eine Idee? Schreib an ${LEGAL.emailDisplay} oder über <a href="${LEGAL.linkedin}" rel="noopener">LinkedIn</a>. Weitere Angaben im <a href="../impressum/">Impressum</a>.</p>`
   },
@@ -74,6 +75,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 </ul>
 <h2>Recent changes</h2>
 <ul>
+<li><strong>1 January 2027:</strong> page views are counted without cookies (Cloudflare Web Analytics). You can turn this off in the <a href="../privacy/">privacy policy</a>.</li>
 <li><strong>30 December 2026:</strong> new pages to get started right away: {create|create an ICS file}, {toExcel|ICS to Excel} and {csvTemplate|CSV template}. New guides on {toOutlook|Outlook}, {subscribe|subscribing}, {phone|iPhone and Android} and {thunderbird|Thunderbird}. All guides are easier to scan.</li>
 <li><strong>25 November 2026:</strong> new and revised screenshots with descriptions; every guide now shows how we checked it, with a link to the tests. {outlook|Outlook} and {apple|Apple Calendar} now also explain subscribing by link instead of a one-off import; {dupes|duplicate events} starts with finding the cause; {open|open an ICS file} has a Windows section. Microsoft and Apple sources checked again for this.</li>
 <li><strong>5 November 2026:</strong> new guides {gexport|export Google Calendar} (including Excel/CSV), {open|open an ICS file} and {move|move multiple events}, chosen by what people actually search for.</li>
@@ -83,7 +85,7 @@ export const ABOUT: Record<Lang, { title: string; description: string; h1: strin
 <li><strong>8 October 2026:</strong> launch of the ICS Editor with the first guides.</li>
 </ul>
 <h2>Your data</h2>
-<p>Your files never leave your device. There is no server that accepts files. Usage is only measured with your consent (Google Analytics); your files are never sent even then. Details are in the <a href="../privacy/">privacy policy</a>.</p>
+<p>Your files never leave your device. There is no server that accepts files. Page views are counted without cookies (Cloudflare Web Analytics); Google Analytics only runs with your consent. Your files are never sent either way. Details are in the <a href="../privacy/">privacy policy</a>.</p>
 <h2>Contact</h2>
 <p>Found a bug or have an idea? Write to ${LEGAL.emailDisplay} or via <a href="${LEGAL.linkedin}" rel="noopener">LinkedIn</a>. More in the <a href="../legal-notice/">legal notice</a>.</p>`
   }

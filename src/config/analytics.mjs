@@ -12,3 +12,13 @@ export const GA_HOSTS = {
 
 /** Schlüssel im lokalen Speicher, unter dem die Entscheidung (granted/denied) mit Zeitpunkt liegt. */
 export const CONSENT_KEY = 'ics-editor-consent';
+
+// Cloudflare Web Analytics – zählt Seitenaufrufe ohne Cookies und ohne Kennung im Browser. Das Token ist öffentlich (steht im Quelltext jeder Seite).
+// Leer lassen (PUBLIC_CF_TOKEN=""), dann entfallen Skript, CSP-Einträge und der Abschnitt in der Datenschutzerklärung.
+export const CF_TOKEN = process.env.PUBLIC_CF_TOKEN ?? '30fa38db0ec04745adf2b96584efe5f0';
+export const CF_SCRIPT = 'https://static.cloudflareinsights.com/beacon.min.js';
+export const CF_CONNECT = 'https://cloudflareinsights.com/cdn-cgi/rum';
+/** Nur auf dieser Domain wird gezählt – lokale Vorschau und Tests nicht. */
+export const CF_HOST = 'freimoser.github.io';
+/** Steht dieser Eintrag im lokalen Speicher, wird nicht gezählt (Widerspruch über die Datenschutzerklärung). */
+export const NOCOUNT_KEY = 'ics-editor-nocount';
